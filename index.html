@@ -947,7 +947,12 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
     }
     hero.addEventListener('loadeddata', function(){ if (!settled) { settled = true; clearTimeout(timer); } });
     hero.addEventListener('error', whole);
-    timer = setTimeout(whole, 9000);
+    // browsers fetch the film after the photos, so the 9 seconds of patience start once the photos are in
+    // (or after 15 seconds at the latest), not when the page opens
+    var armed = false;
+    function arm(){ if (armed || settled) return; armed = true; timer = setTimeout(whole, 9000); }
+    if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm);
+    setTimeout(arm, 15000);
     hero.src = src; tryPlay(hero);
   })();
 
