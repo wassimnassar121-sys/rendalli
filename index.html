@@ -45,7 +45,7 @@ p{margin:0}
 .lead{font-size:clamp(18px,1.55vw,21px);line-height:1.55;font-weight:500;max-width:62ch}
 .text{color:var(--ink-2);max-width:62ch}
 section{padding:clamp(64px,8vw,116px) 0}
-.btn{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 var(--body);letter-spacing:.01em;text-decoration:none;padding:16px 24px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 var(--body);letter-spacing:.01em;text-decoration:none;padding:16px 24px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .15s ease}
 .btn:hover{transform:translateY(-1px)}
 .btn-green{background:var(--green);color:var(--night)}
 .btn-green:hover{background:#5cc657}
@@ -283,6 +283,7 @@ figure{margin:0;position:relative}
 .reach dt{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .reach dd{margin:0;font-size:18px;font-weight:700;overflow-wrap:anywhere}
 .reach dd small{display:block;font-size:14.5px;font-weight:600;margin-top:2px}
+.m-on{display:none}                         /* words said on a phone only */
 dl{margin:0}
 
 /* ---------- footer ---------- */
@@ -405,6 +406,30 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
   .cap{left:8px;right:8px;bottom:8px}
   .cap span{font-size:10px;padding:6px 9px;letter-spacing:.07em}
   .photo.wide{aspect-ratio:16/9 !important}
+  /* a phone gets the short version: headlines and facts, fewer words and pictures */
+  .m-off{display:none !important}
+  .m-on{display:inline}
+  section{padding:36px 0}
+  .head{margin-bottom:18px}
+  .tile figcaption span,.step p,.point p,.four p,.card p,.list p,.country p{display:none}
+  .card{display:flex;align-items:center;gap:10px;padding:12px}
+  .card svg{margin:0;flex:none}
+  .card h3{font-size:14px;line-height:1.25}
+  .points{gap:10px;margin-bottom:18px}
+  .point{padding-top:9px;border-top-width:3px}
+  .point h3{font-size:16px}
+  .four{margin-top:16px}
+  .list{margin-top:18px}
+  .list div{padding:12px 0}
+  .country{padding:11px 10px 12px 0 !important}
+  .two .lead,.contact .lead{margin:14px 0 14px}
+  .ug-grid{margin-top:20px;gap:10px}
+  .pu{width:150px;margin:14px 0 0}
+  .reach div{padding:12px 0}
+  .reach dd{font-size:16.5px}
+  .step .clip{display:none}                  /* the six steps are a numbered list on a phone */
+  .steps{gap:12px 12px}
+  .contact .btn{margin-top:18px}
 }
 @media (prefers-reduced-motion:reduce){
   .tile .swap{animation:none;opacity:0}
@@ -503,10 +528,10 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
       <p class="kicker">Who we are</p>
       <h2 id="about-h">Born on Lake Victoria, <em>built for scale.</em></h2>
       <p class="lead">Rendalli began farming on Lake Victoria in 2019 with one simple idea: raise tilapia the way nature intended, in clean, moving open water, and run the farm with the discipline of a modern food company.</p>
-      <p class="text">Today we are a fully integrated aquaculture business. We hatch, grow, harvest, ice and deliver our own fish, so every buyer knows exactly where it comes from and how it was handled. We are proud to create steady jobs, skills and incomes in the communities around our farm.</p>
+      <p class="text m-off">Today we are a fully integrated aquaculture business. We hatch, grow, harvest, ice and deliver our own fish, so every buyer knows exactly where it comes from and how it was handled. We are proud to create steady jobs, skills and incomes in the communities around our farm.</p>
     </div>
-    <figure class="photo" style="aspect-ratio:16/10">
-      <img src="media/f_plant_lake.jpg" srcset="media/f_plant_lake_800.jpg 800w, media/f_plant_lake.jpg 1536w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Aerial view of the Rendalli shore base: a blue-roofed warehouse, the processing plant, ponds and the lake with cage lines beyond" width="1536" height="864">
+    <figure class="photo desk" style="aspect-ratio:16/10">
+      <img decoding="async" data-src="media/f_plant_lake.jpg" data-srcset="media/f_plant_lake_800.jpg 800w, media/f_plant_lake.jpg 1536w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Aerial view of the Rendalli shore base: a blue-roofed warehouse, the processing plant, ponds and the lake with cage lines beyond" width="1536" height="864">
       <figcaption class="cap"><span>Our shore base at Kiyindi, with the cage lines beyond</span></figcaption>
     </figure>
   </div>
@@ -520,7 +545,7 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
         <p class="kicker">Proudly Ugandan · From Lake Victoria</p>
         <h2 id="shops-h">Get your <em>Rendalli fish.</em></h2>
       </div>
-      <p class="text">Order by phone or WhatsApp, or visit a Rendalli shop.</p>
+      <p class="text m-off">Order by phone or WhatsApp, or visit a Rendalli shop.</p>
     </div>
     <div class="shop-grid">
       <div class="order">
@@ -529,7 +554,7 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
         <p class="note">Send us your order. We deliver in Kampala.</p>
         <div class="row">
           <a class="btn btn-green" href="https://wa.me/256731984390" target="_blank" rel="noopener">Order on WhatsApp</a>
-          <span class="qr"><img src="media/qr_whatsapp.svg" alt="QR code that opens a WhatsApp chat with 0731 984 390" width="250" height="250">Scan to chat</span>
+          <span class="qr m-off"><img data-src="media/qr_whatsapp.svg" alt="QR code that opens a WhatsApp chat with 0731 984 390" width="250" height="250">Scan to chat</span>
         </div>
       </div>
       <div>
@@ -549,8 +574,8 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
     <div class="trade">
       <div>
         <h3>Hotels, restaurants, schools &amp; traders</h3>
-        <p>Steady supply in the sizes you need, delivered to your door. Bulk buyers are welcome at our farm gate in Kiyindi, Buikwe.</p>
-        <p class="sell">Want to sell Rendalli in your area? Ask us how.</p>
+        <p>Steady supply in the sizes you need, delivered to your door.<span class="m-off"> Bulk buyers are welcome at our farm gate in Kiyindi, Buikwe.</span></p>
+        <p class="sell m-off">Want to sell Rendalli in your area? Ask us how.</p>
       </div>
       <div class="call"><span>Sales team</span><b>0702 689 475</b></div>
     </div>
@@ -565,36 +590,36 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
         <p class="kicker">How we work</p>
         <h2 id="how-h">Every step, <em>in our own hands.</em></h2>
       </div>
-      <p class="text">Six steps, one company, filmed and photographed on our own farm, boats and plant.</p>
+      <p class="text m-off">Six steps, one company, filmed and photographed on our own farm, boats and plant.</p>
     </div>
     <ol class="steps">
       <li class="step">
-        <div class="clip"><img src="media/s1_hatchery_poster.jpg" alt="Aerial view of the hatchery and nursery ponds" width="800" height="450"><video class="auto" data-src="media/s1_hatchery.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="clip"><img decoding="async" data-src="media/s1_hatchery_poster.jpg" alt="Aerial view of the hatchery and nursery ponds" width="800" height="450"><video class="auto" data-src="media/s1_hatchery.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
         <div class="line"><h3>Hatchery</h3></div>
         <p>Healthy fingerlings bred and raised on our own site.</p>
       </li>
       <li class="step">
-        <div class="clip"><img src="media/s2_cages_poster.jpg" alt="Cage rings from the air, then divers checking a cage" width="800" height="450"><video class="auto" data-src="media/s2_cages.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="clip"><img decoding="async" data-src="media/s2_cages_poster.jpg" alt="Cage rings from the air, then divers checking a cage" width="800" height="450"><video class="auto" data-src="media/s2_cages.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
         <div class="line"><h3>Grow-out</h3></div>
         <p>Raised in open-water cages, fed quality feed and checked daily.</p>
       </li>
       <li class="step">
-        <div class="clip"><img src="media/s3_harvest_poster.jpg" alt="The harvest boat lifts a net of tilapia with its crane" width="800" height="450"><video class="auto" data-src="media/s3_harvest.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="clip"><img decoding="async" data-src="media/s3_harvest_poster.jpg" alt="The harvest boat lifts a net of tilapia with its crane" width="800" height="450"><video class="auto" data-src="media/s3_harvest.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
         <div class="line"><h3>Harvest</h3></div>
         <p>Lifted by our trained crews on set harvest days every week.</p>
       </li>
       <li class="step">
-        <div class="clip"><img decoding="async" src="media/s4_ice.jpg" srcset="media/s4_ice_800.jpg 800w, media/s4_ice.jpg 1200w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="A crew member guides a full net of tilapia into an iced tub beside the cage" width="1200" height="675"></div>
+        <div class="clip"><img decoding="async" data-src="media/s4_ice.jpg" data-srcset="media/s4_ice_800.jpg 800w, media/s4_ice.jpg 1200w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="A crew member guides a full net of tilapia into an iced tub beside the cage" width="1200" height="675"></div>
         <div class="line"><h3>On ice</h3></div>
         <p>Iced at the cage side the moment the fish leaves the water.</p>
       </li>
       <li class="step">
-        <div class="clip"><img src="media/s5_plant_poster.jpg" alt="The processing plant from the air" width="800" height="450"><video class="auto" data-src="media/s5_plant.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="clip"><img decoding="async" data-src="media/s5_plant_poster.jpg" alt="The processing plant from the air" width="800" height="450"><video class="auto" data-src="media/s5_plant.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
         <div class="line"><h3>Processing</h3></div>
         <p>Graded, cleaned and packed in our own plant on the lake shore.</p>
       </li>
       <li class="step">
-        <div class="clip"><img decoding="async" src="media/s6_ice.jpg" srcset="media/s6_ice_800.jpg 800w, media/s6_ice.jpg 1200w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Fresh tilapia packed in crushed ice" width="1200" height="675"></div>
+        <div class="clip"><img decoding="async" data-src="media/s6_ice.jpg" data-srcset="media/s6_ice_800.jpg 800w, media/s6_ice.jpg 1200w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Fresh tilapia packed in crushed ice" width="1200" height="675"></div>
         <div class="line"><h3>Cold chain</h3></div>
         <p>Insulated crates and trucks to traders, shops, hotels and importers.</p>
       </li>
@@ -610,20 +635,20 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
         <p class="kicker">Our farm</p>
         <h2 id="farm-h">Open water. <em>Room to grow.</em></h2>
       </div>
-      <p class="text">Our farm lies in the open waters of Lake Victoria, the largest lake in Africa, off Kiyindi in Buikwe District. Natural currents keep the water moving, fresh and rich in oxygen, giving our fish space and a healthy natural environment.</p>
+      <p class="text">Our farm lies in the open waters of Lake Victoria, the largest lake in Africa, off Kiyindi in Buikwe District.<span class="m-off"> Natural currents keep the water moving, fresh and rich in oxygen, giving our fish space and a healthy natural environment.</span></p>
     </div>
     <div class="points">
       <div class="point"><h3>Lake cage farm</h3><p>Lines of large circular cages anchored in deep, open water, managed by our own farm teams every day.</p></div>
       <div class="point"><h3>Shore base</h3><p>Hatchery and nursery ponds, stores and our processing plant, right on the lake shore.</p></div>
-      <div class="point"><h3>Licensed and approved</h3><p>Approved by Uganda’s National Environment Management Authority (NEMA) for cage culture, expansion and processing.</p></div>
+      <div class="point"><h3>Licensed and approved<span class="m-on"> by NEMA</span></h3><p>Approved by Uganda’s National Environment Management Authority (NEMA) for cage culture, expansion and processing.</p></div>
     </div>
     <div class="mosaic">
       <div class="row a">
         <figure class="photo"><img decoding="async" src="media/f_peninsula.jpg" srcset="media/f_peninsula_800.jpg 800w, media/f_peninsula.jpg 1536w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="The whole shore base from the air: warehouse, plant, ponds and jetty on a green peninsula" width="1536" height="864"><figcaption class="cap"><span>The shore base from the air</span></figcaption></figure>
-        <figure class="photo"><img decoding="async" src="media/air_cage.jpg" srcset="media/air_cage_800.jpg 800w, media/air_cage.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="A large circular fish cage in blue water, with more cages behind" width="1400" height="1050"><figcaption class="cap"><span>One grow-out cage</span></figcaption></figure>
+        <figure class="photo desk"><img decoding="async" data-src="media/air_cage.jpg" data-srcset="media/air_cage_800.jpg 800w, media/air_cage.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="A large circular fish cage in blue water, with more cages behind" width="1400" height="1050"><figcaption class="cap"><span>One grow-out cage</span></figcaption></figure>
       </div>
       <div class="row b">
-        <figure class="photo"><img decoding="async" src="media/air_cagelines.jpg" srcset="media/air_cagelines_800.jpg 800w, media/air_cagelines.jpg 1600w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Long lines of circular cages on the open lake" width="1600" height="900"><figcaption class="cap"><span>Cage lines in open water</span></figcaption></figure>
+        <figure class="photo desk"><img decoding="async" data-src="media/air_cagelines.jpg" data-srcset="media/air_cagelines_800.jpg 800w, media/air_cagelines.jpg 1600w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Long lines of circular cages on the open lake" width="1600" height="900"><figcaption class="cap"><span>Cage lines in open water</span></figcaption></figure>
         <figure class="photo desk"><img decoding="async" data-src="media/air_topdown.jpg" data-srcset="media/air_topdown_800.jpg 800w, media/air_topdown.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="The warehouse, stores and ponds seen from directly above" width="1400" height="1050"><figcaption class="cap"><span>Warehouse, stores and ponds</span></figcaption></figure>
         <figure class="photo desk"><img decoding="async" data-src="media/air_ponds.jpg" data-srcset="media/air_ponds_800.jpg 800w, media/air_ponds.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Three long nursery ponds beside the lake" width="1400" height="1050"><figcaption class="cap"><span>Nursery ponds by the lake</span></figcaption></figure>
       </div>
@@ -663,7 +688,7 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
       <p class="kicker">Our processing plant</p>
       <h2 id="plant-h">Fresh from the cage, <em>processed with care.</em></h2>
       <p class="lead">Our own processing plant stands on our shore base at Kiyindi, a short trip from the cages.</p>
-      <p class="text">Fish arrive straight from harvest and are graded, cleaned and packed on ice under strict hygiene, ready for our markets today and for export tomorrow.</p>
+      <p class="text m-off">Fish arrive straight from harvest and are graded, cleaned and packed on ice under strict hygiene, ready for our markets today and for export tomorrow.</p>
       <div class="four">
         <div><h3>Straight from harvest</h3><p>Fish come from our cages to the plant on ice, the same day they are harvested.</p></div>
         <div><h3>Graded and packed</h3><p>Sorted by size and packed to each buyer’s order, whole or gutted and scaled.</p></div>
@@ -688,7 +713,7 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
       <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.4c0 4.4-3 8-7 9.6-4-1.6-7-5.2-7-9.6V6l7-3z"/><path d="M9 12l2.2 2.2L15.4 10"/></svg><h3>Hygiene and food safety</h3><p>Strict hygiene at every step, from harvest crates to the cold chain.</p></div>
       <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><h3>Traceability</h3><p>Every harvest and every dispatch is recorded, from the cage to the customer.</p></div>
       <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><h3>Fish health</h3><p>Daily monitoring by our farm and technical teams to keep stocks healthy.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.6L7.5 21l4.5-2.4 4.5 2.4-1.3-7.4"/></svg><h3>International standards</h3><p>Working towards Best Aquaculture Practices (BAP) and Aquaculture Stewardship Council (ASC) certification for export markets.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.6L7.5 21l4.5-2.4 4.5 2.4-1.3-7.4"/></svg><h3><span class="m-off">International standards</span><span class="m-on">Working towards BAP and ASC</span></h3><p>Working towards Best Aquaculture Practices (BAP) and Aquaculture Stewardship Council (ASC) certification for export markets.</p></div>
       <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c.4-3.6 2.8-5.6 6-5.6s5.6 2 6 5.6"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 14.6c2.5.2 4.1 2 4.5 4.9"/></svg><h3>Our community</h3><p>Jobs, training and local suppliers around the farm, with respect for the lake we depend on.</p></div>
     </div>
   </div>
@@ -700,15 +725,15 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
     <div>
       <p class="kicker">Our product</p>
       <h2 id="product-h">Premium tilapia, <em>in every size.</em></h2>
-      <p class="lead" style="margin:26px 0 0">Firm white flesh, a clean mild taste and consistent quality, harvest after harvest. Graded by size and packed on ice to suit each buyer.</p>
+      <p class="lead" style="margin:26px 0 0">Firm white flesh, a clean mild taste and consistent quality, harvest after harvest.<span class="m-off"> Graded by size and packed on ice to suit each buyer.</span></p>
       <div class="list">
         <div><h3>Whole fresh tilapia</h3><p>Whole round fish, packed on ice the same day it is harvested.</p></div>
         <div><h3>Gutted and scaled</h3><p>Cleaned and ready to cook, for retail, hotels and institutions.</p></div>
         <div><h3>Graded sizes</h3><p>Medium, large and extra-large fish, graded consistently for every order.</p></div>
       </div>
     </div>
-    <div class="duo">
-      <figure class="photo"><img decoding="async" src="media/fish_grading.jpg" srcset="media/fish_grading_800.jpg 800w, media/fish_grading.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Gloved hands holding a tilapia over crates of graded fish" width="1400" height="933"><figcaption class="cap"><span>Graded by hand</span></figcaption></figure>
+    <div class="duo m-off">
+      <figure class="photo desk"><img decoding="async" data-src="media/fish_grading.jpg" data-srcset="media/fish_grading_800.jpg 800w, media/fish_grading.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Gloved hands holding a tilapia over crates of graded fish" width="1400" height="933"><figcaption class="cap"><span>Graded by hand</span></figcaption></figure>
       <figure class="photo desk"><img decoding="async" data-src="media/f_crates.jpg" data-srcset="media/f_crates_800.jpg 800w, media/f_crates.jpg 1536w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Crates of tilapia packed with ice" width="1536" height="864"><figcaption class="cap"><span>Packed on ice</span></figcaption></figure>
     </div>
   </div>
@@ -722,7 +747,7 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
         <p class="kicker">Where we sell</p>
         <h2 id="markets-h">Serving East Africa, <em>ready for the world.</em></h2>
       </div>
-      <p class="text">Rendalli fish reaches customers every week through our own shops, hundreds of traders, wholesale buyers, hotels and institutions. We are building the systems, standards and partnerships to supply new markets across the region and beyond.</p>
+      <p class="text">Rendalli fish reaches customers every week through our own shops, hundreds of traders, wholesale buyers, hotels and institutions.<span class="m-off"> We are building the systems, standards and partnerships to supply new markets across the region and beyond.</span></p>
     </div>
     <div class="countries">
       <div class="country"><h3>Uganda</h3><p>Our home market: own shops in Kampala and Busia, nationwide traders, hotels and institutions.</p></div>
@@ -730,7 +755,7 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
       <div class="country"><h3>DR Congo</h3><p>Cross-border trade through the western border.</p></div>
       <div class="country"><h3>New markets</h3><p>Expanding across East Africa and preparing for export.</p></div>
     </div>
-    <ul class="partners">
+    <ul class="partners m-off">
       <li class="label">Who we work with</li>
       <li>Importers and distributors</li>
       <li>Wholesalers and traders</li>
@@ -752,13 +777,13 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
         <p class="kicker">Our promise to your family</p>
         <h2 id="uganda-h">We care. We know. <em>Proudly Ugandan.</em></h2>
         <img class="pu" src="media/proudly_ugandan.png" alt="Proudly Ugandan" width="541" height="285">
-        <p class="lead">We raise every fish with care in the clean, natural water of Lake Victoria. Strict hygiene and food safety guide every step, from our cages to your table, so we can bring the freshest fish to your family.</p>
+        <p class="lead">We raise every fish with care in the clean, natural water of Lake Victoria.<span class="m-off"> Strict hygiene and food safety guide every step, from our cages to your table, so we can bring the freshest fish to your family.</span></p>
         <p class="luganda" lang="lg">Engege ze nnva za nnyiniimu</p>
       </div>
-      <div class="values">
-        <div class="value"><img src="media/v_crew.jpg" alt="A crew member pouring fish at harvest" width="354" height="354"><div><h3>We care</h3><p>Raised naturally by our own team and handled with strict hygiene, from harvest to ice.</p></div></div>
-        <div class="value"><img src="media/v_cage.jpg" alt="Cages on the lake from the air" width="354" height="354"><div><h3>We know</h3><p>Every fish comes from our own cages. We know its story, from the lake to your plate.</p></div></div>
-        <div class="value"><img src="media/v_ice.jpg" alt="Tilapia in a crate on ice" width="281" height="281"><div><h3>We’re with you</h3><p>On ice all the way to our shops, and one WhatsApp message away for every family meal.</p></div></div>
+      <div class="values m-off">
+        <div class="value"><img decoding="async" data-src="media/v_crew.jpg" alt="A crew member pouring fish at harvest" width="354" height="354"><div><h3>We care</h3><p>Raised naturally by our own team and handled with strict hygiene, from harvest to ice.</p></div></div>
+        <div class="value"><img decoding="async" data-src="media/v_cage.jpg" alt="Cages on the lake from the air" width="354" height="354"><div><h3>We know</h3><p>Every fish comes from our own cages. We know its story, from the lake to your plate.</p></div></div>
+        <div class="value"><img decoding="async" data-src="media/v_ice.jpg" alt="Tilapia in a crate on ice" width="281" height="281"><div><h3>We’re with you</h3><p>On ice all the way to our shops, and one WhatsApp message away for every family meal.</p></div></div>
       </div>
     </div>
     <div class="ug-grid">
@@ -780,9 +805,9 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
           <div><b>Large</b><span>Family dinner, stew or grill</span></div>
           <div><b>Extra large</b><span>Weekends, guests and parties</span></div>
         </div>
-        <p class="fine">All sizes are available for you. Fair prices: ask for today’s price at the shop or on WhatsApp.</p>
+        <p class="fine m-off">All sizes are available for you. Fair prices: ask for today’s price at the shop or on WhatsApp.</p>
       </div>
-      <div class="panel">
+      <div class="panel m-off">
         <p class="eyebrow">Why tilapia</p>
         <h3>Good for your whole family</h3>
         <ul class="ticks">
@@ -808,7 +833,7 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
         <p class="kicker">The film</p>
         <h2 id="film-h">The whole story <em>in 72 seconds.</em></h2>
       </div>
-      <p class="text">From the cage lines to the family table: our company film, with sound.</p>
+      <p class="text m-off">From the cage lines to the family table: our company film, with sound.</p>
     </div>
     <div class="player" id="player">
       <img src="media/film_poster.jpg" alt="A frame of the Rendalli company film: the cage lines on open water" width="1280" height="720">
@@ -825,14 +850,16 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
     <div>
       <p class="kicker">Let’s talk</p>
       <h2 id="contact-h">Let’s grow <em>together.</em></h2>
-      <p class="lead">Whether you buy by the tonne, distribute in new markets or are looking for a long-term supply partner, we would be glad to hear from you.</p>
+      <p class="lead m-off">Whether you buy by the tonne, distribute in new markets or are looking for a long-term supply partner, we would be glad to hear from you.</p>
       <a class="btn btn-night" href="https://wa.me/256709555444" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
     </div>
     <dl class="reach">
-      <div><dt>Sales</dt><dd>wassim.nassar@rendalli.com<small>WhatsApp +256 709 555 444</small></dd></div>
-      <div><dt>Orders in Uganda</dt><dd>0731 984 390 · 0793 199 263<small>Call or WhatsApp. Trade sales team: 0702 689 475</small></dd></div>
-      <div><dt>General</dt><dd>info@rendalli.com</dd></div>
-      <div><dt>Farm</dt><dd>Plot 12, Zinga Village, Kiyindi<small>Buikwe District, Uganda</small></dd></div>
+      <div><dt>Sales</dt><dd>wassim.nassar@rendalli.com<small>+256 709 555 444 · call or WhatsApp</small></dd></div>
+      <div><dt>Company</dt><dd>Rendalli Limited</dd></div>
+      <div><dt>Farm address</dt><dd>Plot 12, Zinga Village, Kiyindi<small>Buikwe District, Uganda</small></dd></div>
+      <div><dt>Postal address</dt><dd>P.O. Box 71416, Kampala<small>Uganda</small></dd></div>
+      <div><dt>Telephone · Email</dt><dd>+256 709 555 444<small>info@rendalli.com</small></dd></div>
+      <div class="m-off"><dt>Orders in Uganda</dt><dd>0731 984 390 · 0793 199 263<small>Call or WhatsApp. Trade sales team: 0702 689 475</small></dd></div>
       <div><dt>Follow</dt><dd>Rendalli Farms on LinkedIn<small>@rendalli_ltd on Instagram · Rendalli on Facebook</small></dd></div>
     </dl>
   </div>
