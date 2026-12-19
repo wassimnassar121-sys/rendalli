@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2E7D32">
+<title>Rendalli corporate website</title>
+<meta name="claude:search" content="The corporate website of Rendalli, a commercial tilapia farm on Lake Victoria in Uganda. It opens on an aerial film of the farm, then shows the company's size, its six steps from hatchery to cold chain as short clips, the farm from the air, the processing plant, quality, products, markets and contact details. Green and white brand design with photos and video; a company profile or farm showcase page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Rendalli brand palette (Brand Guidelines, 22 July 2026). One light theme by choice: the brand is green on white. */
+  --green:#4DB848;      /* Rendalli Green: leads */
+  --forest:#2E7D32;     /* Deep Forest: grounds */
+  --night:#1A2E1A;      /* Night Leaf: text and depth */
+  --mist:#C8EAC5;       /* Leaf Mist: soft surfaces */
+  --lemon:#F5C518;      /* Fresh Lemon: one small accent */
+  --white:#FFFFFF;
+  --paper:#F3F9F1;      /* a breath of Leaf Mist for alternate bands */
+  --ink-2:#44594A;      /* secondary text, grey biased to green */
+  --line:#D5E6D2;
+  --display:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --body:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --wrap:1240px;
+  /* Layout idea: full-width film and aerial photography between calm white bands; the ring (a cage seen
+     from the air) is the one recurring mark, carrying the scale story and the six-step chain. */
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--white);color:var(--night);font-family:var(--body);font-size:17px;line-height:1.6;font-weight:500;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.022em}
+h2{font-size:clamp(29px,3.7vw,52px);line-height:1.05;font-weight:800}
+h2 em{font-style:normal;color:var(--forest)}
+h3{font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--forest);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.kicker::before{content:"";width:13px;height:13px;border:3px solid var(--green);border-radius:50%;flex:none}
+.lead{font-size:clamp(18px,1.55vw,21px);line-height:1.55;font-weight:500;max-width:62ch}
+.text{color:var(--ink-2);max-width:62ch}
+section{padding:clamp(64px,8vw,116px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 var(--body);letter-spacing:.01em;text-decoration:none;padding:16px 24px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-green{background:var(--green);color:var(--night)}
+.btn-green:hover{background:#5cc657}
+.btn-ghost{border-color:rgba(255,255,255,.85);color:var(--white);background:rgba(26,46,26,.25)}
+.btn-ghost:hover{background:rgba(26,46,26,.5)}
+.btn-night{background:var(--night);color:var(--white)}
+.btn-night:hover{background:#243f24}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo-tab{position:absolute;top:0;left:max(28px,calc((100vw - var(--wrap))/2 + 28px));background:var(--white);padding:12px 16px 14px;border-radius:0 0 14px 14px;border:1px solid var(--line);border-top:0;line-height:0}
+.logo-tab img{height:108px;width:auto}
+/* once the page scrolls, the hanging tab folds into the bar as the icon alone (60px, the brand's minimum for the icon) */
+.top.scrolled .logo-tab{padding:4px 0;border:0;border-radius:0;width:60px;height:68px;overflow:hidden}
+.top.scrolled .logo-tab img{height:127.3px;max-width:none;margin:-1px 0 0 -32.2px}
+.top.scrolled .nav{margin-left:92px}
+.nav{display:flex;align-items:center;gap:26px;margin-left:170px}
+.nav a{font-size:14.5px;font-weight:600;text-decoration:none;color:var(--night);padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--green)}
+.top .btn{padding:12px 20px;font-size:14px}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;font-weight:700;font-size:14px;padding:10px 14px;border:2px solid var(--line);border-radius:999px}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:calc(100% + 10px);background:var(--white);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;min-width:210px;box-shadow:0 14px 30px rgba(26,46,26,.14)}
+.menu nav a{padding:11px 14px;text-decoration:none;font-weight:600;font-size:15px;border-radius:8px}
+.menu nav a:hover{background:var(--paper)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:0;background:var(--night);color:var(--white);overflow:hidden}
+.hero video,.hero .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* films sit over a still picture and stay invisible until they are really playing: no player, no spinner */
+.hero video,.clip video,.tile .media video{opacity:0;transition:opacity .6s ease;pointer-events:none}
+.hero video.on,.clip video.on,.tile .media video.on{opacity:1}
+[hidden]{display:none !important}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,46,26,.9) 0%,rgba(26,46,26,.66) 44%,rgba(26,46,26,.1) 82%),linear-gradient(0deg,rgba(26,46,26,.55) 0%,rgba(26,46,26,0) 34%)}
+.hero .wrap{position:relative;z-index:2;min-height:clamp(560px,74vh,780px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:150px;padding-bottom:clamp(40px,5vw,68px)}
+.hero .kicker{color:var(--mist)}
+.hero h1{font-size:clamp(38px,6vw,80px);line-height:1;font-weight:800}
+.hero h1 span{display:table;background:var(--green);color:var(--night);padding:.05em .2em .09em;margin:.14em 0 0 -.06em;border-radius:.1em}
+.hero .lead{margin-top:24px;max-width:50ch;color:#EAF5E8}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.hero .meta{position:absolute;z-index:3;right:28px;bottom:22px;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#EAF5E8}
+.hero .meta button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--white);background:rgba(26,46,26,.55);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;cursor:pointer}
+
+/* ---------- at a glance: numbers on white, four film tiles ---------- */
+.glance{padding:clamp(52px,6vw,88px) 0 clamp(56px,6.5vw,96px)}
+.glance-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.big{font:900 clamp(72px,11vw,164px)/.84 var(--display);letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--forest)}
+.big small{display:block;font:700 clamp(18px,1.9vw,25px)/1.2 var(--display);letter-spacing:-.012em;margin-top:20px;color:var(--night);max-width:26ch}
+.glance h2{font-size:clamp(26px,3vw,42px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(34px,4vw,56px);border-top:3px solid var(--night)}
+.stat{padding:22px 22px 6px 0;border-right:1px solid var(--line)}
+.stat + .stat{padding-left:22px}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:800 clamp(34px,3.7vw,54px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:10px;font-size:15.5px;font-weight:600;line-height:1.35;color:var(--ink-2)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(36px,4.5vw,60px)}
+.tile{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--night);color:var(--white)}
+.tile .media{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--mist)}
+.tile .media video,.tile .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile figcaption{padding:13px 16px 15px;flex:1}
+.tile b{display:block;font:800 17px/1.2 var(--display);letter-spacing:-.01em}
+.tile figcaption span{display:block;font-size:12.5px;font-weight:600;color:var(--mist);margin-top:3px;line-height:1.35}
+/* the two plates take turns */
+.tile .swap{animation:swap 9s ease-in-out infinite}
+@keyframes swap{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+
+/* ---------- who we are ---------- */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(32px,5vw,84px);align-items:center}
+.two .lead{margin:26px 0 18px}
+figure{margin:0;position:relative}
+.photo{border-radius:18px;overflow:hidden;background:var(--mist);position:relative}
+.photo img{width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:14px;bottom:14px;right:14px;display:flex}
+.cap span{background:var(--night);color:var(--white);font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;line-height:1.35;padding:8px 12px;border-radius:8px;max-width:100%}
+
+/* ---------- how we work ---------- */
+.tint{background:var(--paper)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(36px,4.5vw,60px)}
+.head .text{justify-self:end}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px;list-style:none;margin:0;padding:0;counter-reset:step}
+.step{counter-increment:step;display:flex;flex-direction:column;gap:14px;min-width:0}
+.step .clip{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--night);position:relative}
+.step .clip img{width:100%;height:100%;object-fit:cover}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.step .line{display:flex;align-items:center;gap:12px}
+.step .line::before{content:counter(step,decimal-leading-zero);font:800 15px/1 var(--display);color:var(--night);width:46px;height:46px;border:4px solid var(--green);border-radius:50%;display:grid;place-items:center;flex:none;background:var(--paper)}
+.step .line::after{content:"";height:4px;flex:1;background:var(--green);border-radius:2px;opacity:.35}
+.step:last-child .line::after{opacity:0}
+.step p{color:var(--ink-2);font-size:16px}
+
+/* ---------- farm from the air ---------- */
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:0 0 clamp(36px,4.5vw,56px)}
+.point{border-top:4px solid var(--green);padding-top:18px}
+.point p{color:var(--ink-2);font-size:16px;margin-top:8px}
+.mosaic{display:grid;gap:14px}
+.row{display:grid;gap:14px}
+.row.a{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.row.b{grid-template-columns:repeat(3,minmax(0,1fr))}
+.row.c{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row .photo{aspect-ratio:16/9}
+.row.a .photo:last-child{aspect-ratio:auto;min-height:0}
+.row.a .photo:last-child img{position:absolute;inset:0}
+.row.b .photo{aspect-ratio:4/3}
+
+/* ---------- people ---------- */
+.people{background:var(--forest);color:var(--white);padding:0}
+.people-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.people-text{padding:clamp(48px,6vw,96px) clamp(28px,5vw,80px) clamp(48px,6vw,96px) max(28px,calc((100vw - var(--wrap))/2 + 28px))}
+.people .kicker{color:var(--mist)}
+.people h2 em{color:var(--mist)}
+.people .lead{margin-top:24px;color:#EAF5E8}
+.people-photo{position:relative;min-height:420px}
+.people-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:14px 0 0}
+.trio .photo{aspect-ratio:3/2;border-radius:0}
+.people .trio{padding:0;gap:0}
+
+/* ---------- plant ---------- */
+.plant .two{align-items:start}
+.badge{display:inline-flex;align-items:center;gap:9px;background:var(--lemon);color:var(--night);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:8px 13px;border-radius:999px;margin-bottom:20px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--night)}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px;margin-top:34px}
+.four p{color:var(--ink-2);font-size:16px;margin-top:6px}
+.four div{border-left:4px solid var(--green);padding-left:16px}
+.stack{display:grid;gap:14px}
+.stack .photo{aspect-ratio:16/9}
+
+/* ---------- quality ---------- */
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(32px,4vw,52px)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px 24px 28px}
+.card svg{width:38px;height:38px;stroke:var(--forest);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
+.card p{color:var(--ink-2);font-size:16px;margin-top:8px}
+
+/* ---------- product ---------- */
+.product .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.list{display:grid;gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.list div{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:20px;align-items:baseline}
+.list p{color:var(--ink-2);font-size:16px}
+.duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:end}
+.duo .photo:first-child{aspect-ratio:4/5}
+.duo .photo:last-child{aspect-ratio:3/4}
+
+/* ---------- markets ---------- */
+.countries{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(32px,4vw,52px);border-top:3px solid var(--night)}
+.country{padding:24px 24px 28px 0;border-right:1px solid var(--line)}
+.country + .country{padding-left:24px}
+.country:last-child{border-right:0}
+.country h3{font-size:clamp(24px,2.4vw,34px);font-weight:800;letter-spacing:-.02em}
+.country p{color:var(--ink-2);font-size:16px;margin-top:10px}
+.partners{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padding:0;list-style:none;align-items:center}
+.partners li{border:2px solid var(--green);border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:600}
+.partners li.label{border:0;padding-left:0;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;color:var(--forest)}
+.wide{margin-top:clamp(36px,4.5vw,60px)}
+
+/* ---------- proudly ugandan (words and pictures of the Uganda flyer) ---------- */
+.pu{width:190px;height:auto;margin:24px 0 2px}
+.luganda{margin-top:20px;font-size:13.5px;font-weight:700;font-style:italic;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)}
+.values{display:grid;gap:24px}
+.value{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center}
+.value img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid var(--green)}
+.value p{color:var(--ink-2);font-size:16px;margin-top:6px}
+.ug-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(36px,4.5vw,60px)}
+.panel{background:var(--paper);border-radius:16px;padding:26px 24px 28px}
+.panel.fresh{border-top:6px solid var(--lemon)}
+.panel h3{font-size:21px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--forest);margin-bottom:8px}
+.ticks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:11px}
+.ticks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;font-size:15.5px;font-weight:600;line-height:1.4}
+.ticks li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3l2.3 2.3 4.5-5' fill='none' stroke='%231A2E1A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.sizes{margin-top:14px}
+.sizes div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.sizes b{font-weight:800;font-size:17px;white-space:nowrap}
+.sizes span{color:var(--ink-2);font-size:14.5px;text-align:right}
+.fine{margin-top:16px;font-size:13.5px;color:var(--ink-2)}
+.fine.strong{font-size:15.5px;font-weight:700;color:var(--night)}
+.pledge{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;background:var(--night);color:var(--white);border-radius:16px;padding:20px 26px}
+.pledge small{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--lemon)}
+.pledge b{font:800 24px/1.1 var(--display);letter-spacing:-.01em}
+.pledge span{font-size:17px;font-weight:600;color:var(--mist)}
+
+/* ---------- shops and orders ---------- */
+.shop-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr);gap:22px;align-items:stretch}
+.order{background:var(--forest);color:var(--white);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column;gap:14px}
+.order .lbl{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+.order .nums{display:grid;gap:4px;font:800 clamp(28px,3vw,40px)/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.order .note{color:#EAF5E8;font-size:16.5px}
+.order .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:auto;padding-top:12px}
+.qr{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.qr img{width:84px;height:84px;background:var(--white);border-radius:10px;padding:6px}
+.eyebrow.visit{margin-bottom:12px}
+.shop-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.shop-photos .photo{aspect-ratio:16/9;border-radius:16px}
+.shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.shop{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 22px 22px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.shop h3{font-size:20px}
+.shop p{color:var(--ink-2);font-size:15.5px}
+.pill{align-self:flex-start;margin-top:auto;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.pill.open{background:var(--green);color:var(--night)}
+.pill.soon{border:2px solid var(--line);color:var(--ink-2)}
+.trade{margin-top:22px;background:var(--night);color:var(--white);border-radius:18px;padding:28px 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 44px;align-items:center}
+.trade h3{font-size:22px;color:var(--green)}
+.trade p{color:#DCEBD9;font-size:16px;margin-top:8px;max-width:62ch}
+.trade .sell{color:var(--lemon);font-weight:700}
+.trade .call span{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+.trade .call b{display:block;font:800 clamp(26px,2.8vw,36px)/1.1 var(--display);font-variant-numeric:tabular-nums;margin-top:4px;white-space:nowrap}
+
+/* ---------- film ---------- */
+.film{background:var(--night);color:var(--white)}
+.film .kicker{color:var(--mist)}
+.film h2 em{color:var(--green)}
+.film .head .text{color:#CFE3CC}
+.player{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.player img,.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.player video{object-fit:contain;background:#000;opacity:0;pointer-events:none}
+.player.playing video{opacity:1;pointer-events:auto}
+.player.playing img,.player.playing .play,.player.playing .note,.player.loading .play{display:none}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;background:var(--green);color:var(--night);border:0;border-radius:999px;padding:14px 30px 14px 16px;font:800 18px/1.15 var(--body);cursor:pointer;text-align:left;white-space:nowrap}
+.play:hover{background:#5cc657}
+.play .tri{width:48px;height:48px;border-radius:50%;background:var(--night);position:relative;flex:none}
+.play .tri::after{content:"";position:absolute;left:19px;top:14px;border-left:15px solid var(--white);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.play small{display:block;font-size:13px;font-weight:600;margin-top:3px}
+.player .note{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);margin:0;background:var(--night);color:var(--white);font-size:13px;font-weight:700;letter-spacing:.04em;padding:9px 16px;border-radius:999px;white-space:nowrap}
+
+/* ---------- contact ---------- */
+.contact{background:var(--green);color:var(--night)}
+.contact .kicker{color:var(--night)}
+.contact .kicker::before{border-color:var(--white)}
+.contact h2{font-size:clamp(44px,7vw,104px);line-height:.95}
+.contact h2 em{color:var(--white)}
+.contact .lead{margin:26px 0 30px}
+.reach{display:grid;gap:0;border-top:2px solid var(--night)}
+.reach div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:18px;padding:17px 0;border-bottom:2px solid var(--night);align-items:baseline}
+.reach dt{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.reach dd{margin:0;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.reach dd small{display:block;font-size:14.5px;font-weight:600;margin-top:2px}
+dl{margin:0}
+
+/* ---------- footer ---------- */
+footer{background:var(--night);color:#CFE3CC;padding:48px 0 44px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+footer img{height:104px;width:auto}
+footer .tag{font:800 clamp(22px,2.6vw,34px)/1.1 var(--display);letter-spacing:-.02em;color:var(--white)}
+footer .tag span{color:var(--green)}
+footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .nav{gap:18px;margin-left:150px}
+  .nav a{font-size:13.5px}
+}
+@media (max-width:940px){
+  .nav{display:none}
+  .menu{display:block}
+  .glance-top,.two,.head,.people-grid,.product .two,.shop-grid,.trade{grid-template-columns:minmax(0,1fr)}
+  .ug-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ug-grid .panel:last-child{grid-column:1/-1}
+  .glance-top{align-items:start}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{border-right:0;border-bottom:1px solid var(--line);padding:18px 14px 18px 0 !important}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .head .text{justify-self:start}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step:nth-child(2n) .line::after{opacity:0}
+  .points,.six{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .countries{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .country{border-right:0;border-bottom:1px solid var(--line);padding-left:0 !important}
+  .people-text{padding:56px 28px}
+  .people-photo{min-height:0;aspect-ratio:3/2}
+  .hero .meta span{display:none}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .logo-tab{left:18px;padding:10px 13px 12px}
+  .logo-tab img{height:102px}
+  .top .btn{display:none}
+  .hero .wrap{min-height:540px;padding-top:150px;padding-bottom:92px}
+  .hero::after{background:linear-gradient(0deg,rgba(26,46,26,.9) 0%,rgba(26,46,26,.66) 58%,rgba(26,46,26,.28) 100%)}
+  .hero .meta{left:18px;right:18px;justify-content:space-between}
+  .hero .meta span{display:inline}
+  .hero .cta .btn{flex:1 1 100%;justify-content:center}
+  section{padding:44px 0}
+  .desk{display:none !important}            /* fewer photos on a phone */
+  .shop-photos{gap:10px;margin-bottom:10px}
+  .shop-photos .photo{aspect-ratio:4/3;border-radius:14px}
+  .shop-photos .cap{display:none}
+  .shop-photos .inside img{object-position:left center}
+  .trio{display:none}
+  .head{margin-bottom:24px;gap:12px}
+  h2{font-size:27px}
+  .lead{font-size:17px}
+  .two{gap:24px}
+  .two .lead{margin:18px 0 12px}
+  .duo .photo:first-child{aspect-ratio:3/2}
+  /* small things sit two by two instead of in one long column */
+  .six,.four,.countries,.shops{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px}
+  .card{padding:16px 14px 18px;border-radius:14px}
+  .card svg{width:28px;height:28px;margin-bottom:10px}
+  .card h3,.four h3{font-size:15px}
+  .card p,.four p{font-size:13.5px;line-height:1.45;margin-top:5px}
+  .four{margin-top:22px;gap:16px 12px}
+  .four div{padding-left:11px;border-left-width:3px}
+  .country{padding:14px 10px 16px 0 !important}
+  .country h3{font-size:20px}
+  .country p{font-size:13.5px;line-height:1.45;margin-top:6px}
+  .shop{padding:14px 14px 16px;border-radius:14px;gap:6px}
+  .shop h3{font-size:16px}
+  .shop p{font-size:13px;line-height:1.4}
+  .pill{font-size:9.5px;padding:6px 9px;letter-spacing:.05em}
+  .point{padding-top:12px}
+  .points{gap:16px;margin-bottom:24px}
+  .point p{font-size:14.5px;margin-top:5px}
+  .partners{margin-top:20px;gap:7px}
+  .partners li{font-size:13px;padding:7px 12px}
+  .panel{padding:20px 18px 22px}
+  .value p{font-size:14.5px}
+  .people-photo{aspect-ratio:16/10}
+  .hero,.people{padding:0}
+  .tiles{gap:10px}
+  .tile{border-radius:14px}
+  .tile figcaption{padding:10px 12px 12px}
+  .tile b{font-size:15px}
+  .tile figcaption span{font-size:11.5px}
+  .stat span{font-size:14px}
+  .stat b{font-size:30px}
+  .menu summary{padding:12px 16px}
+  .points,.ug-grid{grid-template-columns:minmax(0,1fr)}
+  .ug-grid .panel:last-child{grid-column:auto}
+  .shop{min-height:0}
+  .value{grid-template-columns:76px minmax(0,1fr);gap:16px}
+  .value img{width:76px;height:76px}
+  .order,.trade{padding:24px 20px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+  .step{gap:9px}
+  .step .clip{border-radius:12px}
+  .step .line{gap:8px}
+  .step .line::before{width:34px;height:34px;border-width:3px;font-size:12px}
+  .step h3{font-size:15.5px}
+  .step p{font-size:13.5px;line-height:1.45}
+  /* photos sit two by two on a phone, the lead photo full width */
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mosaic .row{display:contents}
+  .mosaic .row .photo{aspect-ratio:1/1;border-radius:14px}
+  .mosaic .row.a .photo:first-child{grid-column:1/-1;aspect-ratio:16/10}
+  .mosaic .row.a .photo:last-child{aspect-ratio:1/1}
+  .mosaic .row.a .photo:last-child img{position:static}
+  .trio{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trio .photo:first-child{grid-column:1/-1;aspect-ratio:16/9}
+  .trio .photo{aspect-ratio:1/1}
+  .step .line::after{opacity:0 !important}
+  .list div,.reach div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .duo .photo:first-child,.duo .photo:last-child{aspect-ratio:3/2}
+  .people-text{padding:48px 18px}
+  .cap{left:8px;right:8px;bottom:8px}
+  .cap span{font-size:10px;padding:6px 9px;letter-spacing:.07em}
+  .photo.wide{aspect-ratio:16/9 !important}
+}
+@media (prefers-reduced-motion:reduce){
+  .tile .swap{animation:none;opacity:0}
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo-tab" href="#top" aria-label="Rendalli, back to the top"><img src="media/lockup_twotone_on_white.svg" alt="Rendalli. Tasty. Natural. Fresh." width="105" height="108"></a>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a href="#about">Who we are</a>
+      <a href="#shops">Shops</a>
+      <a href="#how">How we work</a>
+      <a href="#farm">The farm</a>
+      <a href="#plant">Plant</a>
+      <a href="#quality">Quality</a>
+      <a href="#markets">Markets</a>
+      <a href="#film">Film</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span></span>
+    <div style="display:flex;align-items:center;gap:12px">
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main, small screens">
+          <a href="#about">Who we are</a>
+          <a href="#shops">Shops and orders</a>
+          <a href="#how">How we work</a>
+          <a href="#farm">The farm</a>
+          <a href="#plant">Processing plant</a>
+          <a href="#quality">Quality</a>
+          <a href="#product">Our product</a>
+          <a href="#markets">Markets</a>
+          <a href="#uganda">Proudly Ugandan</a>
+          <a href="#film">Film</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-label="Rendalli">
+  <img class="still" src="media/hero_poster.jpg" alt="" width="1280" height="720" fetchpriority="high">
+  <video id="heroFilm" data-src="media/hero.mp4" data-src-small="media/hero_m.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="wrap">
+    <p class="kicker">One of East Africa’s largest tilapia farms</p>
+    <h1>From Lake Victoria <span>to the world’s table.</span></h1>
+    <p class="lead">Rendalli farms premium tilapia in the natural, open waters of Lake Victoria, with the scale, systems and care that serious buyers can rely on.</p>
+    <div class="cta">
+      <a class="btn btn-green" href="#film">Watch the film</a>
+    </div>
+  </div>
+  <div class="meta">
+    <span>Filmed at our farm, Kiyindi, Buikwe District</span>
+    <button type="button" id="heroToggle" aria-pressed="false" hidden>Pause film</button>
+  </div>
+</section>
+
+<!-- ================= AT A GLANCE ================= -->
+<section class="glance" aria-labelledby="glance-h">
+  <div class="wrap">
+    <div class="glance-top">
+      <div>
+        <p class="kicker">At a glance</p>
+        <div class="big">20,000<small>tonnes of tilapia a year: our annual production capacity</small></div>
+      </div>
+      <h2 id="glance-h">Big enough to rely on, <em>close enough to care.</em></h2>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>2019</b><span>Farming on Lake Victoria since</span></div>
+      <div class="stat"><b>600+</b><span>People employed</span></div>
+      <div class="stat"><b>US$17M+</b><span>Invested in Uganda</span></div>
+      <div class="stat"><b>3</b><span>Countries served: Uganda, Kenya and DR Congo</span></div>
+    </div>
+    <div class="tiles">
+      <figure class="tile"><div class="media"><img src="media/t1_cages_poster.jpg" alt="Lines of cages on the lake" width="480" height="480"><video class="auto" data-src="media/t1_cages.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption><b>The cages</b><span>Open water on Lake Victoria</span></figcaption></figure>
+      <figure class="tile"><div class="media"><img src="media/t2_farm_poster.jpg" alt="The processing plant, warehouse and shore base from the air" width="480" height="480"><video class="auto" data-src="media/t2_farm.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption><b>The farm</b><span>Our shore base at Kiyindi</span></figcaption></figure>
+      <figure class="tile"><div class="media"><img decoding="async" src="media/t3_fish.jpg" alt="Whole tilapia laid on crushed ice" width="900" height="900"></div><figcaption><b>The tilapia</b><span>Fresh, on ice</span></figcaption></figure>
+      <figure class="tile"><div class="media"><img decoding="async" src="media/t4_posho.jpg" alt="A whole tilapia stewed in tomato sauce, served with posho and greens" width="900" height="900"><img class="swap" decoding="async" src="media/t4_fillet.jpg" alt="Pan-fried tilapia fillets with green beans, lemon and salad" width="900" height="900"></div><figcaption><b>Ready to eat</b><span>Serving ideas: stewed with posho, pan-fried fillets</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHO WE ARE ================= -->
+<section id="about" class="tint" aria-labelledby="about-h">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Who we are</p>
+      <h2 id="about-h">Born on Lake Victoria, <em>built for scale.</em></h2>
+      <p class="lead">Rendalli began farming on Lake Victoria in 2019 with one simple idea: raise tilapia the way nature intended, in clean, moving open water, and run the farm with the discipline of a modern food company.</p>
+      <p class="text">Today we are a fully integrated aquaculture business. We hatch, grow, harvest, ice and deliver our own fish, so every buyer knows exactly where it comes from and how it was handled. We are proud to create steady jobs, skills and incomes in the communities around our farm.</p>
+    </div>
+    <figure class="photo" style="aspect-ratio:16/10">
+      <img src="media/f_plant_lake.jpg" srcset="media/f_plant_lake_800.jpg 800w, media/f_plant_lake.jpg 1536w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Aerial view of the Rendalli shore base: a blue-roofed warehouse, the processing plant, ponds and the lake with cage lines beyond" width="1536" height="864">
+      <figcaption class="cap"><span>Our shore base at Kiyindi, with the cage lines beyond</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= SHOPS AND ORDERS (from the Uganda flyer) ================= -->
+<section id="shops" aria-labelledby="shops-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kicker">Proudly Ugandan · From Lake Victoria</p>
+        <h2 id="shops-h">Get your <em>Rendalli fish.</em></h2>
+      </div>
+      <p class="text">Order by phone or WhatsApp, or visit a Rendalli shop.</p>
+    </div>
+    <div class="shop-grid">
+      <div class="order">
+        <p class="lbl">Call or WhatsApp</p>
+        <p class="nums"><span>0731 984 390</span><span>0793 199 263</span></p>
+        <p class="note">Send us your order. We deliver in Kampala.</p>
+        <div class="row">
+          <a class="btn btn-green" href="https://wa.me/256731984390" target="_blank" rel="noopener">Order on WhatsApp</a>
+          <span class="qr"><img src="media/qr_whatsapp.svg" alt="QR code that opens a WhatsApp chat with 0731 984 390" width="250" height="250">Scan to chat</span>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow visit">Visit us</p>
+        <div class="shop-photos">
+          <figure class="photo"><img decoding="async" src="media/shop_front.jpg" srcset="media/shop_front_800.jpg 800w, media/shop_front.jpg 1600w" sizes="(max-width:620px) 46vw, (max-width:940px) 46vw, 28vw" alt="The Bulenga Fish Shop front with its green Rendalli sign and open doors" width="1600" height="900"><figcaption class="cap"><span>Bulenga Fish Shop</span></figcaption></figure>
+          <figure class="photo inside"><img decoding="async" src="media/shop_inside.jpg" srcset="media/shop_inside_800.jpg 800w, media/shop_inside.jpg 1200w" sizes="(max-width:620px) 46vw, (max-width:940px) 46vw, 28vw" alt="Inside the Bulenga Fish Shop: the green counter with fresh tilapia on ice, the wall painting on the left, the steel gutting counter behind and the cold room door at the end" width="1200" height="674"></figure>
+        </div>
+        <div class="shops">
+          <div class="shop"><h3>Bulenga Shop</h3><p>Plot 483 (Block 364), Bulenga, Kampala</p><span class="pill open">Open 7 days a week</span></div>
+          <div class="shop"><h3>Ntinda Shop</h3><p>Ntinda, Kampala</p><span class="pill soon">Opening soon</span></div>
+          <div class="shop"><h3>Busia Shop</h3><p>Okumu-Orek St, Sofia A, behind Sofia Health Centre III</p><span class="pill open">Open 7 days a week</span></div>
+          <div class="shop"><h3>Nansana Shop</h3><p>Nansana, Wakiso</p><span class="pill soon">Opening soon</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="trade">
+      <div>
+        <h3>Hotels, restaurants, schools &amp; traders</h3>
+        <p>Steady supply in the sizes you need, delivered to your door. Bulk buyers are welcome at our farm gate in Kiyindi, Buikwe.</p>
+        <p class="sell">Want to sell Rendalli in your area? Ask us how.</p>
+      </div>
+      <div class="call"><span>Sales team</span><b>0702 689 475</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW WE WORK ================= -->
+<section id="how" class="tint" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kicker">How we work</p>
+        <h2 id="how-h">Every step, <em>in our own hands.</em></h2>
+      </div>
+      <p class="text">Six steps, one company, filmed and photographed on our own farm, boats and plant.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <div class="clip"><img src="media/s1_hatchery_poster.jpg" alt="Aerial view of the hatchery and nursery ponds" width="800" height="450"><video class="auto" data-src="media/s1_hatchery.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="line"><h3>Hatchery</h3></div>
+        <p>Healthy fingerlings bred and raised on our own site.</p>
+      </li>
+      <li class="step">
+        <div class="clip"><img src="media/s2_cages_poster.jpg" alt="Cage rings from the air, then divers checking a cage" width="800" height="450"><video class="auto" data-src="media/s2_cages.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="line"><h3>Grow-out</h3></div>
+        <p>Raised in open-water cages, fed quality feed and checked daily.</p>
+      </li>
+      <li class="step">
+        <div class="clip"><img src="media/s3_harvest_poster.jpg" alt="The harvest boat lifts a net of tilapia with its crane" width="800" height="450"><video class="auto" data-src="media/s3_harvest.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="line"><h3>Harvest</h3></div>
+        <p>Lifted by our trained crews on set harvest days every week.</p>
+      </li>
+      <li class="step">
+        <div class="clip"><img decoding="async" src="media/s4_ice.jpg" srcset="media/s4_ice_800.jpg 800w, media/s4_ice.jpg 1200w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="A crew member guides a full net of tilapia into an iced tub beside the cage" width="1200" height="675"></div>
+        <div class="line"><h3>On ice</h3></div>
+        <p>Iced at the cage side the moment the fish leaves the water.</p>
+      </li>
+      <li class="step">
+        <div class="clip"><img src="media/s5_plant_poster.jpg" alt="The processing plant from the air" width="800" height="450"><video class="auto" data-src="media/s5_plant.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="line"><h3>Processing</h3></div>
+        <p>Graded, cleaned and packed in our own plant on the lake shore.</p>
+      </li>
+      <li class="step">
+        <div class="clip"><img decoding="async" src="media/s6_ice.jpg" srcset="media/s6_ice_800.jpg 800w, media/s6_ice.jpg 1200w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Fresh tilapia packed in crushed ice" width="1200" height="675"></div>
+        <div class="line"><h3>Cold chain</h3></div>
+        <p>Insulated crates and trucks to traders, shops, hotels and importers.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= THE FARM ================= -->
+<section id="farm" aria-labelledby="farm-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kicker">Our farm</p>
+        <h2 id="farm-h">Open water. <em>Room to grow.</em></h2>
+      </div>
+      <p class="text">Our farm lies in the open waters of Lake Victoria, the largest lake in Africa, off Kiyindi in Buikwe District. Natural currents keep the water moving, fresh and rich in oxygen, giving our fish space and a healthy natural environment.</p>
+    </div>
+    <div class="points">
+      <div class="point"><h3>Lake cage farm</h3><p>Lines of large circular cages anchored in deep, open water, managed by our own farm teams every day.</p></div>
+      <div class="point"><h3>Shore base</h3><p>Hatchery and nursery ponds, stores and our processing plant, right on the lake shore.</p></div>
+      <div class="point"><h3>Licensed and approved</h3><p>Approved by Uganda’s National Environment Management Authority (NEMA) for cage culture, expansion and processing.</p></div>
+    </div>
+    <div class="mosaic">
+      <div class="row a">
+        <figure class="photo"><img decoding="async" src="media/f_peninsula.jpg" srcset="media/f_peninsula_800.jpg 800w, media/f_peninsula.jpg 1536w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="The whole shore base from the air: warehouse, plant, ponds and jetty on a green peninsula" width="1536" height="864"><figcaption class="cap"><span>The shore base from the air</span></figcaption></figure>
+        <figure class="photo"><img decoding="async" src="media/air_cage.jpg" srcset="media/air_cage_800.jpg 800w, media/air_cage.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="A large circular fish cage in blue water, with more cages behind" width="1400" height="1050"><figcaption class="cap"><span>One grow-out cage</span></figcaption></figure>
+      </div>
+      <div class="row b">
+        <figure class="photo"><img decoding="async" src="media/air_cagelines.jpg" srcset="media/air_cagelines_800.jpg 800w, media/air_cagelines.jpg 1600w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Long lines of circular cages on the open lake" width="1600" height="900"><figcaption class="cap"><span>Cage lines in open water</span></figcaption></figure>
+        <figure class="photo desk"><img decoding="async" data-src="media/air_topdown.jpg" data-srcset="media/air_topdown_800.jpg 800w, media/air_topdown.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="The warehouse, stores and ponds seen from directly above" width="1400" height="1050"><figcaption class="cap"><span>Warehouse, stores and ponds</span></figcaption></figure>
+        <figure class="photo desk"><img decoding="async" data-src="media/air_ponds.jpg" data-srcset="media/air_ponds_800.jpg 800w, media/air_ponds.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Three long nursery ponds beside the lake" width="1400" height="1050"><figcaption class="cap"><span>Nursery ponds by the lake</span></figcaption></figure>
+      </div>
+      <div class="row c">
+        <figure class="photo desk"><img decoding="async" data-src="media/air_2026.jpg" data-srcset="media/air_2026_800.jpg 800w, media/air_2026.jpg 1600w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Clusters of cages on calm water with the town on the far shore" width="1600" height="900"><figcaption class="cap"><span>The cage lines, 20 August 2026</span></figcaption></figure>
+        <figure class="photo desk"><img decoding="async" data-src="media/air_cages_hills.jpg" data-srcset="media/air_cages_hills_800.jpg 800w, media/air_cages_hills.jpg 1600w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Cages on the lake with green hills behind" width="1600" height="900"><figcaption class="cap"><span>Cages off Kiyindi</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PEOPLE ================= -->
+<section class="people" aria-labelledby="people-h">
+  <div class="people-grid">
+    <div class="people-text">
+      <p class="kicker">Our people</p>
+      <h2 id="people-h">600+ people. <em>One harvest team.</em></h2>
+      <p class="lead">Jobs, training and local suppliers around the farm, with respect for the lake we depend on.</p>
+    </div>
+    <div class="people-photo">
+      <img decoding="async" src="media/harvest_crane.jpg" srcset="media/harvest_crane_800.jpg 800w, media/harvest_crane.jpg 1500w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="A harvest crew on the platform as a crane lifts a net of fish from the cage" width="1500" height="1000">
+      <div class="cap"><span>Harvest day on Lake Victoria</span></div>
+    </div>
+  </div>
+  <div class="trio">
+    <figure class="photo desk"><img decoding="async" data-src="media/f_boat.jpg" data-srcset="media/f_boat_800.jpg 800w, media/f_boat.jpg 1536w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Crew on the harvest boat Rendalli 1 among rows of fish tubs" width="1536" height="864"><figcaption class="cap"><span>Harvest boat Rendalli 1</span></figcaption></figure>
+    <figure class="photo desk"><img decoding="async" data-src="media/harvest_crew2.jpg" data-srcset="media/harvest_crew2_800.jpg 800w, media/harvest_crew2.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Two crew members in blue shirts working on the harvest platform" width="1400" height="933"><figcaption class="cap"><span>The crew on the platform</span></figcaption></figure>
+    <figure class="photo desk"><img decoding="async" data-src="media/harvest_top.jpg" data-srcset="media/harvest_top_800.jpg 800w, media/harvest_top.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="The harvest platform from above, with tubs of fish and the crew in blue" width="1400" height="1050"><figcaption class="cap"><span>The harvest platform from above</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= PLANT ================= -->
+<section id="plant" class="plant" aria-labelledby="plant-h">
+  <div class="wrap two">
+    <div>
+      <span class="badge">Built and operating</span>
+      <p class="kicker">Our processing plant</p>
+      <h2 id="plant-h">Fresh from the cage, <em>processed with care.</em></h2>
+      <p class="lead">Our own processing plant stands on our shore base at Kiyindi, a short trip from the cages.</p>
+      <p class="text">Fish arrive straight from harvest and are graded, cleaned and packed on ice under strict hygiene, ready for our markets today and for export tomorrow.</p>
+      <div class="four">
+        <div><h3>Straight from harvest</h3><p>Fish come from our cages to the plant on ice, the same day they are harvested.</p></div>
+        <div><h3>Graded and packed</h3><p>Sorted by size and packed to each buyer’s order, whole or gutted and scaled.</p></div>
+        <div><h3>Hygiene first</h3><p>Clean, controlled processing areas and trained teams at every step.</p></div>
+        <div><h3>Room to grow</h3><p>Approved by NEMA and built with room to add new lines as we grow.</p></div>
+      </div>
+    </div>
+    <div class="stack">
+      <figure class="photo"><img decoding="async" src="media/f_plant_air.jpg" srcset="media/f_plant_air_800.jpg 800w, media/f_plant_air.jpg 1536w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="The processing plant from the air: a long white-roofed building with chillers and loading doors" width="1536" height="864"><figcaption class="cap"><span>The plant: chillers and loading docks</span></figcaption></figure>
+      <figure class="photo desk"><img decoding="async" data-src="media/f_plant_front.jpg" data-srcset="media/f_plant_front_800.jpg 800w, media/f_plant_front.jpg 1536w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="The front of the processing plant with its paved loading yard" width="1536" height="864"><figcaption class="cap"><span>The loading yard</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUALITY ================= -->
+<section id="quality" class="tint" aria-labelledby="quality-h">
+  <div class="wrap">
+    <p class="kicker">Quality · Safety · Responsibility</p>
+    <h2 id="quality-h">Clean water. Clean handling. <em>Clear records.</em></h2>
+    <div class="six">
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.6 4.3 6 7.4 6 10.6a6 6 0 0 1-12 0C6 10.4 8.4 7.3 12 3z"/></svg><h3>Natural environment</h3><p>Fish raised in open lake water, natural light and space, never in crowded tanks.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.4c0 4.4-3 8-7 9.6-4-1.6-7-5.2-7-9.6V6l7-3z"/><path d="M9 12l2.2 2.2L15.4 10"/></svg><h3>Hygiene and food safety</h3><p>Strict hygiene at every step, from harvest crates to the cold chain.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><h3>Traceability</h3><p>Every harvest and every dispatch is recorded, from the cage to the customer.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><h3>Fish health</h3><p>Daily monitoring by our farm and technical teams to keep stocks healthy.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.6L7.5 21l4.5-2.4 4.5 2.4-1.3-7.4"/></svg><h3>International standards</h3><p>Working towards Best Aquaculture Practices (BAP) and Aquaculture Stewardship Council (ASC) certification for export markets.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c.4-3.6 2.8-5.6 6-5.6s5.6 2 6 5.6"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 14.6c2.5.2 4.1 2 4.5 4.9"/></svg><h3>Our community</h3><p>Jobs, training and local suppliers around the farm, with respect for the lake we depend on.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCT ================= -->
+<section id="product" class="product" aria-labelledby="product-h">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Our product</p>
+      <h2 id="product-h">Premium tilapia, <em>in every size.</em></h2>
+      <p class="lead" style="margin:26px 0 0">Firm white flesh, a clean mild taste and consistent quality, harvest after harvest. Graded by size and packed on ice to suit each buyer.</p>
+      <div class="list">
+        <div><h3>Whole fresh tilapia</h3><p>Whole round fish, packed on ice the same day it is harvested.</p></div>
+        <div><h3>Gutted and scaled</h3><p>Cleaned and ready to cook, for retail, hotels and institutions.</p></div>
+        <div><h3>Graded sizes</h3><p>Medium, large and extra-large fish, graded consistently for every order.</p></div>
+      </div>
+    </div>
+    <div class="duo">
+      <figure class="photo"><img decoding="async" src="media/fish_grading.jpg" srcset="media/fish_grading_800.jpg 800w, media/fish_grading.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Gloved hands holding a tilapia over crates of graded fish" width="1400" height="933"><figcaption class="cap"><span>Graded by hand</span></figcaption></figure>
+      <figure class="photo desk"><img decoding="async" data-src="media/f_crates.jpg" data-srcset="media/f_crates_800.jpg 800w, media/f_crates.jpg 1536w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Crates of tilapia packed with ice" width="1536" height="864"><figcaption class="cap"><span>Packed on ice</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARKETS ================= -->
+<section id="markets" class="tint" aria-labelledby="markets-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kicker">Where we sell</p>
+        <h2 id="markets-h">Serving East Africa, <em>ready for the world.</em></h2>
+      </div>
+      <p class="text">Rendalli fish reaches customers every week through our own shops, hundreds of traders, wholesale buyers, hotels and institutions. We are building the systems, standards and partnerships to supply new markets across the region and beyond.</p>
+    </div>
+    <div class="countries">
+      <div class="country"><h3>Uganda</h3><p>Our home market: own shops in Kampala and Busia, nationwide traders, hotels and institutions.</p></div>
+      <div class="country"><h3>Kenya</h3><p>Wholesale supply to the lake region and Nairobi markets.</p></div>
+      <div class="country"><h3>DR Congo</h3><p>Cross-border trade through the western border.</p></div>
+      <div class="country"><h3>New markets</h3><p>Expanding across East Africa and preparing for export.</p></div>
+    </div>
+    <ul class="partners">
+      <li class="label">Who we work with</li>
+      <li>Importers and distributors</li>
+      <li>Wholesalers and traders</li>
+      <li>Supermarkets and retail chains</li>
+      <li>Hotels, restaurants and institutions</li>
+    </ul>
+    <figure class="photo wide" style="aspect-ratio:21/9">
+      <img decoding="async" src="media/fleet.jpg" srcset="media/fleet_800.jpg 800w, media/fleet.jpg 1600w" sizes="(max-width:620px) 60vw, 92vw" alt="Four white refrigerated trucks with the Rendalli logo parked beside the processing plant" width="1600" height="685">
+      <figcaption class="cap"><span>Our Rendalli fleet</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= PROUDLY UGANDAN (from the Uganda flyer) ================= -->
+<section id="uganda" aria-labelledby="uganda-h">
+  <div class="wrap">
+    <div class="two ug-top">
+      <div>
+        <p class="kicker">Our promise to your family</p>
+        <h2 id="uganda-h">We care. We know. <em>Proudly Ugandan.</em></h2>
+        <img class="pu" src="media/proudly_ugandan.png" alt="Proudly Ugandan" width="541" height="285">
+        <p class="lead">We raise every fish with care in the clean, natural water of Lake Victoria. Strict hygiene and food safety guide every step, from our cages to your table, so we can bring the freshest fish to your family.</p>
+        <p class="luganda" lang="lg">Engege ze nnva za nnyiniimu</p>
+      </div>
+      <div class="values">
+        <div class="value"><img src="media/v_crew.jpg" alt="A crew member pouring fish at harvest" width="354" height="354"><div><h3>We care</h3><p>Raised naturally by our own team and handled with strict hygiene, from harvest to ice.</p></div></div>
+        <div class="value"><img src="media/v_cage.jpg" alt="Cages on the lake from the air" width="354" height="354"><div><h3>We know</h3><p>Every fish comes from our own cages. We know its story, from the lake to your plate.</p></div></div>
+        <div class="value"><img src="media/v_ice.jpg" alt="Tilapia in a crate on ice" width="281" height="281"><div><h3>We’re with you</h3><p>On ice all the way to our shops, and one WhatsApp message away for every family meal.</p></div></div>
+      </div>
+    </div>
+    <div class="ug-grid">
+      <div class="panel fresh">
+        <h3>How to spot a fresh fish</h3>
+        <ul class="ticks">
+          <li>Bright, clear eyes</li>
+          <li>Bright red gills</li>
+          <li>Firm flesh that springs back</li>
+          <li>Shiny skin, clean lake smell</li>
+        </ul>
+        <p class="fine strong">Check any Rendalli fish. It passes.</p>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">Today’s catch · Tonight’s table</p>
+        <h3>All sizes, every day</h3>
+        <div class="sizes">
+          <div><b>Medium</b><span>The everyday family meal</span></div>
+          <div><b>Large</b><span>Family dinner, stew or grill</span></div>
+          <div><b>Extra large</b><span>Weekends, guests and parties</span></div>
+        </div>
+        <p class="fine">All sizes are available for you. Fair prices: ask for today’s price at the shop or on WhatsApp.</p>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">Why tilapia</p>
+        <h3>Good for your whole family</h3>
+        <ul class="ticks">
+          <li>Rich in protein: 26 g in every 100 g</li>
+          <li>Light: about 130 kcal and under 3 g fat</li>
+          <li>Vitamin B12 and niacin for daily energy</li>
+          <li>Selenium and phosphorus for strong bones and immunity</li>
+          <li>Soft, mild and easy to digest</li>
+          <li>Loved by children and grandparents alike</li>
+        </ul>
+        <p class="fine">Per 100 g of cooked tilapia. Source: USDA FoodData Central.</p>
+      </div>
+    </div>
+    <p class="pledge"><small>The Rendalli pledge</small><b>Always fresh.</b><span>Not fresh? We replace it.</span></p>
+  </div>
+</section>
+
+<!-- ================= FILM ================= -->
+<section id="film" class="film" aria-labelledby="film-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kicker">The film</p>
+        <h2 id="film-h">The whole story <em>in 72 seconds.</em></h2>
+      </div>
+      <p class="text">From the cage lines to the family table: our company film, with sound.</p>
+    </div>
+    <div class="player" id="player">
+      <img src="media/film_poster.jpg" alt="A frame of the Rendalli company film: the cage lines on open water" width="1280" height="720">
+      <button type="button" class="play" id="filmPlay"><span class="tri" aria-hidden="true"></span><span>Play the film<small>72 seconds, with sound</small></span></button>
+      <p class="note" id="filmNote" role="status" hidden></p>
+      <video id="filmVideo" data-src="media/film_rendalli_introduction.mp4" data-src-small="media/film_m.mp4" controls playsinline webkit-playsinline preload="none" aria-label="Rendalli company film, 72 seconds"></video>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact" aria-labelledby="contact-h">
+  <div class="wrap two" style="align-items:end">
+    <div>
+      <p class="kicker">Let’s talk</p>
+      <h2 id="contact-h">Let’s grow <em>together.</em></h2>
+      <p class="lead">Whether you buy by the tonne, distribute in new markets or are looking for a long-term supply partner, we would be glad to hear from you.</p>
+      <a class="btn btn-night" href="https://wa.me/256709555444" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+    </div>
+    <dl class="reach">
+      <div><dt>Sales</dt><dd>wassim.nassar@rendalli.com<small>WhatsApp +256 709 555 444</small></dd></div>
+      <div><dt>Orders in Uganda</dt><dd>0731 984 390 · 0793 199 263<small>Call or WhatsApp. Trade sales team: 0702 689 475</small></dd></div>
+      <div><dt>General</dt><dd>info@rendalli.com</dd></div>
+      <div><dt>Farm</dt><dd>Plot 12, Zinga Village, Kiyindi<small>Buikwe District, Uganda</small></dd></div>
+      <div><dt>Follow</dt><dd>Rendalli Farms on LinkedIn<small>@rendalli_ltd on Instagram · Rendalli on Facebook</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="media/lockup_green_on_dark.svg" alt="Rendalli" width="101" height="104">
+    <div>
+      <p class="tag">Today’s Catch. <span>Tonight’s Table.</span></p>
+      <small>Proudly Ugandan. The fish your family can trust. © 2026 Rendalli.</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = window.matchMedia && window.matchMedia('(max-width: 620px)').matches;
+  function pick(el){ return (small && el.getAttribute('data-src-small')) || el.getAttribute('data-src'); }
+  function tryPlay(v){ v.muted = true; var p; try { p = v.play(); } catch (e) {} if (p && p.catch) p.catch(function(){}); }
+  function asMp4(b){ return URL.createObjectURL(new Blob([b], {type: 'video/mp4'})); }
+
+  // Every film sits on a still picture and is shown only once it is really playing.
+  // If a film is slow or the browser will not play it, the picture simply stays: no player, no spinner.
+  function reveal(v){ v.addEventListener('playing', function(){ v.classList.add('on'); }); }
+
+  // A whole file, with two more tries if the first one fails.
+  function fetchWhole(src, tries){
+    return fetch(src).then(function(r){ if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .catch(function(err){
+        if (tries <= 0) throw err;
+        return new Promise(function(res){ setTimeout(res, 1500); }).then(function(){ return fetchWhole(src, tries - 1); });
+      });
+  }
+
+  // ---- photos marked for wider screens are not fetched on a phone; they load if the window becomes wide
+  function wide(){
+    [].forEach.call(document.querySelectorAll('img[data-src]'), function(im){
+      var ss = im.getAttribute('data-srcset');
+      if (ss) im.setAttribute('srcset', ss);
+      im.setAttribute('src', im.getAttribute('data-src'));
+      im.removeAttribute('data-src');
+    });
+  }
+  if (!small) wide();
+  else if (window.matchMedia) {
+    var mq = window.matchMedia('(max-width: 620px)');
+    var onmq = function(e){ if (!e.matches) wide(); };
+    if (mq.addEventListener) mq.addEventListener('change', onmq); else if (mq.addListener) mq.addListener(onmq);
+  }
+
+  // ---- photos: one that fails to arrive is asked for again, up to three times
+  [].forEach.call(document.images, function(im){
+    var n = 0;
+    function again(){
+      if (n++ >= 3) return;
+      setTimeout(function(){
+        var s = im.getAttribute('src'), ss = im.getAttribute('srcset');
+        if (ss) im.setAttribute('srcset', ss);
+        im.setAttribute('src', s);
+      }, 1200 * n);
+    }
+    im.addEventListener('error', again);
+    if (im.complete && im.naturalWidth === 0 && im.getAttribute('src')) again();
+  });
+
+  // ---- opening film: streams if the browser can; otherwise it is fetched whole and played from memory
+  var hero = document.getElementById('heroFilm'), btn = document.getElementById('heroToggle');
+  reveal(hero);
+  function label(){ var p = hero.paused; btn.textContent = p ? 'Play film' : 'Pause film'; btn.setAttribute('aria-pressed', p ? 'true' : 'false'); }
+  hero.addEventListener('playing', function(){ btn.hidden = false; label(); });
+  hero.addEventListener('pause', label);
+  btn.addEventListener('click', function(){ if (hero.paused) tryPlay(hero); else hero.pause(); });
+  if (!calm) (function(){
+    var src = pick(hero), settled = false, timer;
+    function whole(){
+      if (settled) return; settled = true; clearTimeout(timer);
+      if (!window.fetch) return;
+      try { hero.pause(); } catch (e) {}
+      hero.removeAttribute('src'); try { hero.load(); } catch (e) {}
+      fetchWhole(src, 2).then(function(b){ hero.src = asMp4(b); tryPlay(hero); }).catch(function(){});
+    }
+    hero.addEventListener('loadeddata', function(){ if (!settled) { settled = true; clearTimeout(timer); } });
+    hero.addEventListener('error', whole);
+    timer = setTimeout(whole, 9000);
+    hero.src = src; tryPlay(hero);
+  })();
+
+  // ---- short clips: fetched whole, one at a time, after the photos; they play only while on screen
+  var clips = document.querySelectorAll('video.auto'), queue = [], busy = false;
+  [].forEach.call(clips, reveal);
+  function pump(){
+    if (busy || !queue.length) return;
+    busy = true; var v = queue.shift();
+    fetchWhole(pick(v), 2).then(function(b){
+      v.src = asMp4(b); v.setAttribute('data-state', 'ready');
+      if (v.getAttribute('data-want') === '1') tryPlay(v);
+    }).catch(function(){ v.setAttribute('data-state', 'failed'); })
+      .then(function(){ busy = false; pump(); });
+  }
+  function want(v, yes){
+    v.setAttribute('data-want', yes ? '1' : '0');
+    var st = v.getAttribute('data-state');
+    if (!yes) { if (st === 'ready') v.pause(); return; }
+    if (st === 'ready') tryPlay(v);
+    else if (!st) { v.setAttribute('data-state', 'queued'); queue.push(v); pump(); }
+  }
+  if (!calm && window.fetch && 'IntersectionObserver' in window) (function(){
+    var armed = false;
+    function arm(){
+      if (armed) return; armed = true;
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ want(e.target, e.isIntersecting); }); }, {threshold: .3});
+      [].forEach.call(clips, function(v){ io.observe(v); });
+    }
+    if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm);
+    setTimeout(arm, 5000);      // do not wait for ever on one slow photo
+  })();
+
+  // ---- the company film: starts on a press; streams if it can, otherwise loads whole with a count
+  var player = document.getElementById('player'), film = document.getElementById('filmVideo'),
+      playBtn = document.getElementById('filmPlay'), note = document.getElementById('filmNote');
+  function showPlayer(){ player.classList.remove('loading'); player.classList.add('playing'); }
+  film.addEventListener('playing', showPlayer);
+  film.addEventListener('loadeddata', showPlayer);     // if the browser wants one more tap, its own play button is there
+  function filmWhole(src){
+    note.textContent = 'Loading the film…';
+    fetch(src).then(function(r){
+      if (!r.ok) throw new Error(r.status);
+      var total = +r.headers.get('Content-Length') || 0;
+      if (!total || !r.body || !r.body.getReader) return r.blob();
+      var reader = r.body.getReader(), parts = [], got = 0;
+      return (function read(){
+        return reader.read().then(function(x){
+          if (x.done) return new Blob(parts);
+          parts.push(x.value); got += x.value.length;
+          note.textContent = 'Loading the film… ' + Math.min(99, Math.round(got / total * 100)) + '%';
+          return read();
+        });
+      })();
+    }).then(function(b){
+      film.src = asMp4(b);
+      var p; try { p = film.play(); } catch (e) {}
+      if (p && p.catch) p.catch(function(){});
+    }).catch(function(){
+      note.textContent = 'The film did not load. Please press play again.';
+      player.classList.remove('loading');
+    });
+  }
+  playBtn.addEventListener('click', function(){
+    var src = pick(film), settled = false, timer;
+    player.classList.add('loading'); note.hidden = false; note.textContent = 'Loading the film…';
+    function whole(){
+      if (settled) return; settled = true; clearTimeout(timer);
+      try { film.pause(); } catch (e) {}
+      film.removeAttribute('src'); try { film.load(); } catch (e) {}
+      filmWhole(src);
+    }
+    film.addEventListener('loadeddata', function(){ if (!settled) { settled = true; clearTimeout(timer); } }, {once: true});
+    film.addEventListener('error', whole, {once: true});
+    timer = setTimeout(whole, 8000);
+    film.src = src;
+    var p; try { p = film.play(); } catch (e) {}
+    if (p && p.catch) p.catch(function(){});
+  });
+
+  // the logo tab hangs over the film at the top of the page and folds into the bar once you scroll
+  var top = document.querySelector('.top');
+  function fold(){ top.classList.toggle('scrolled', window.scrollY > 24); }
+  window.addEventListener('scroll', fold, {passive:true}); fold();
+
+  // close the small-screen menu after a choice
+  var menu = document.querySelector('.menu');
+  if (menu) menu.addEventListener('click', function(e){ if (e.target.tagName === 'A') menu.removeAttribute('open'); });
+})();
+</script>
+</body>
+</html>
