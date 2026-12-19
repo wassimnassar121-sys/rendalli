@@ -945,15 +945,9 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
       hero.removeAttribute('src'); try { hero.load(); } catch (e) {}
       fetchWhole(src, 2).then(function(b){ hero.src = asMp4(b); tryPlay(hero); }).catch(function(){});
     }
-    // on a slow line the film is arriving, only slowly: let it keep coming once, do not start it over
-    var patient = false;
-    function slow(){
-      if (!settled && !patient && hero.readyState >= 1) { patient = true; timer = setTimeout(whole, 25000); return; }
-      whole();
-    }
     hero.addEventListener('loadeddata', function(){ if (!settled) { settled = true; clearTimeout(timer); } });
     hero.addEventListener('error', whole);
-    timer = setTimeout(slow, 9000);
+    timer = setTimeout(whole, 9000);
     hero.src = src; tryPlay(hero);
   })();
 
