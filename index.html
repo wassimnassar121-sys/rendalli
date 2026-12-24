@@ -8,7 +8,7 @@
 <meta name="claude:search" content="The corporate website of Rendalli, a commercial tilapia farm on Lake Victoria in Uganda. It opens on an aerial film of the farm, then shows the company's size, its six steps from hatchery to cold chain as short clips, the farm from the air, the processing plant, quality, products, markets and contact details. Green and white brand design with photos and video; a company profile or farm showcase page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Rendalli brand palette (Brand Guidelines, 22 July 2026). One light theme by choice: the brand is green on white. */
@@ -294,6 +294,119 @@ footer .tag{font:800 clamp(22px,2.6vw,34px)/1.1 var(--display);letter-spacing:-.
 footer .tag span{color:var(--green)}
 footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
 
+
+/* ================= ELEGANT LAYER (proposal, 24 Dec 2026) =================
+   Same words, calmer design. One dark (Night Leaf), one white, green only as an accent. Lighter type,
+   thin numerals, hairlines instead of boxes, nearly square corners. The company film sits on a dark
+   stage at the top, uncropped, and the headline stands under it on white. */
+:root{--paper:#F6F8F4;--line:#DCE4D9;--ink-2:#4A584C;--stage:#0E1A0E;--r:4px}
+body{font-weight:400;line-height:1.65}
+h1,h2,h3{letter-spacing:-.025em}
+h2{font-weight:600;font-size:clamp(30px,3.5vw,50px);line-height:1.1}
+h3{font-weight:600}
+.kicker{font-size:11.5px;font-weight:600;letter-spacing:.26em;gap:14px;margin-bottom:22px}
+.kicker::before{width:36px;height:1px;border:0;border-radius:0;background:var(--green)}
+.lead{font-weight:400;line-height:1.6;color:#2B3B2C}
+section{padding:clamp(76px,9vw,136px) 0}
+.tint{background:var(--paper)}
+.btn{border-radius:2px;font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;padding:17px 26px}
+.btn-green{background:var(--night);color:var(--white)}
+.btn-green:hover{background:var(--forest)}
+/* header */
+.top{border-bottom-color:transparent;box-shadow:0 1px 0 var(--line)}
+.nav a{font-weight:500;font-size:13px;letter-spacing:.04em}
+.nav a:hover{border-bottom-color:var(--night)}
+.logo-tab{border-radius:0 0 var(--r) var(--r)}
+.menu summary{border-radius:2px;border-width:1px;font-weight:600;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.menu nav{border-radius:var(--r)}
+/* the film stage */
+.hero{background:var(--stage)}
+.hero::after{display:none}
+.screen{position:relative;aspect-ratio:16/9;width:min(100%,calc((100vh - 122px) * 16 / 9));margin:0 auto;overflow:hidden;background:var(--stage)}
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:var(--wrap);margin:0 auto;padding:13px 28px;color:#A9C4A6;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.stage-bar .ctl{display:flex;gap:8px}
+.stage-bar button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--white);background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:2px;padding:9px 14px;cursor:pointer}
+.stage-bar button:hover{border-color:var(--white)}
+.stage-bar #heroSound{background:var(--green);border-color:var(--green);color:var(--night)}
+/* the headline under the film */
+.intro{padding:clamp(56px,7vw,104px) 0 clamp(20px,3vw,40px)}
+.intro .two{display:block}
+.intro h1{font-size:clamp(38px,5.6vw,82px);line-height:1.02;font-weight:600;text-wrap:normal}
+.intro h1 span{display:block;color:var(--forest)}
+.intro .lead{margin:30px 0 0;max-width:56ch}
+/* at a glance */
+.glance{padding-top:clamp(32px,4vw,56px)}
+.big{font-weight:300;letter-spacing:-.05em;color:var(--night)}
+.big small{font-weight:500;font-size:clamp(15px,1.3vw,18px);letter-spacing:0;color:var(--ink-2)}
+.stats{border-top:1px solid var(--night)}
+.stat b{font-weight:300;font-size:clamp(34px,3.8vw,58px)}
+.stat span{font-weight:500;font-size:14px}
+.tiles{gap:10px}
+.tile{border-radius:0;background:transparent;color:var(--night)}
+.tile .media{border-radius:var(--r)}
+.tile figcaption{padding:12px 0 0}
+.tile b{font-weight:600;font-size:15px}
+.tile figcaption span{color:var(--ink-2);font-weight:400}
+/* pictures */
+.photo,.step .clip{border-radius:var(--r)}
+.cap span{background:rgba(14,26,14,.66);color:var(--white);border-radius:2px;font-size:10px;font-weight:600;letter-spacing:.16em;padding:7px 10px}
+.mosaic,.stack,.duo,.trio,.shop-photos{gap:8px}
+.duo{grid-template-columns:minmax(0,1fr)}
+.duo .photo:first-child{aspect-ratio:4/5}
+/* shops and orders */
+.order{border-radius:var(--r);background:var(--night)}
+.order .nums{font-weight:300}
+.order .btn{background:var(--white);color:var(--night)}
+.shop{border-radius:var(--r)}
+.pill{border-radius:2px}
+.qr img{border-radius:2px}
+.trade{border-radius:var(--r);background:var(--paper);color:var(--night);border:1px solid var(--line)}
+.trade h3{color:var(--night)}
+.trade p{color:var(--ink-2)}
+.trade .sell{color:var(--forest);font-weight:600}
+.trade .call span{color:var(--forest)}
+.trade .call b{font-weight:300}
+/* six steps */
+.step .line::before{width:38px;height:38px;border:1px solid var(--night);font-weight:500;font-size:12.5px;background:transparent}
+.step .line::after{height:1px;background:var(--night);opacity:.18}
+/* farm, plant, people */
+.point{border-top:1px solid var(--night);padding-top:20px}
+.four div{border-left:1px solid var(--green);padding-left:18px}
+.badge{border-radius:2px}
+.people{background:var(--night)}
+.people .trio{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* quality: a quiet list instead of boxes */
+.six{gap:0 40px}
+.card{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:26px 0 30px}
+.card svg{width:30px;height:30px;stroke-width:1.3;margin-bottom:18px}
+/* product, markets */
+.list{border-top-color:var(--night)}
+.countries{border-top:1px solid var(--night)}
+.country h3{font-weight:600;font-size:clamp(22px,2.2vw,30px)}
+.partners li{border:1px solid var(--line);border-radius:2px;font-weight:500;font-size:13.5px}
+.partners li.label{border:0}
+/* promise to families */
+.panel{border-radius:var(--r);background:var(--paper)}
+.panel.fresh{border-top:1px solid var(--night)}
+.value img{border:0}
+.sizes b{font-weight:600}
+.pledge{border-radius:var(--r)}
+.pledge b{font-weight:600}
+/* contact: dark and quiet */
+.contact{background:var(--night);color:var(--white)}
+.contact .kicker{color:var(--mist)}
+.contact h2{font-weight:600;font-size:clamp(40px,6vw,88px);line-height:1}
+.contact h2 em{color:var(--green)}
+.contact .lead{color:#DCEBD9}
+.contact .btn-night{background:var(--white);color:var(--night)}
+.reach{border-top:1px solid rgba(255,255,255,.28)}
+.reach div{border-bottom:1px solid rgba(255,255,255,.28)}
+.reach dt{font-weight:600;font-size:11px;letter-spacing:.2em;color:var(--mist)}
+.reach dd{font-weight:500}
+.reach dd small{font-weight:400;color:#C9D8C6}
+footer{background:var(--stage)}
+footer .tag{font-weight:600}
+
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .nav{gap:18px;margin-left:150px}
@@ -431,6 +544,26 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
   .steps{gap:12px 12px}
   .contact .btn{margin-top:18px}
 }
+@media (max-width:620px){
+  /* the elegant layer on a phone */
+  .photo,.tile .media,.shop,.step .clip,.shop-photos .photo,.mosaic .row .photo,.panel,.order,.trade{border-radius:4px}
+  .tile{border-radius:0}
+  .step .line::before{border-width:1px;width:32px;height:32px}
+  .point{border-top-width:1px}
+  .four div{border-left-width:1px}
+  .card{padding:12px 0;border-radius:0}
+  .intro{padding:34px 0 6px}
+  .intro .lead{margin-top:16px}
+  .logo-tab{padding:8px 11px 10px}
+  .logo-tab img{height:78px}
+  .intro h1{font-size:34px}
+  .stage-bar{padding:10px 18px;font-size:9.5px;letter-spacing:.14em}
+  .stage-bar > span:first-child{display:none}
+  .stage-bar .ctl{width:100%;justify-content:space-between}
+  .contact h2{font-size:40px}
+  .glance{padding-top:22px}
+  .stat b{font-size:34px}
+}
 @media (prefers-reduced-motion:reduce){
   .tile .swap{animation:none;opacity:0}
   html{scroll-behavior:auto}
@@ -451,7 +584,6 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
       <a href="#plant">Plant</a>
       <a href="#quality">Quality</a>
       <a href="#markets">Markets</a>
-      <a href="#film">Film</a>
       <a href="#contact">Contact</a>
     </nav>
     <span></span>
@@ -468,7 +600,6 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
           <a href="#product">Our product</a>
           <a href="#markets">Markets</a>
           <a href="#uganda">Proudly Ugandan</a>
-          <a href="#film">Film</a>
           <a href="#contact">Contact</a>
         </nav>
       </details>
@@ -479,20 +610,28 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
 <main id="top">
 
 <!-- ================= HERO ================= -->
-<section class="hero" aria-label="Rendalli">
-  <img class="still" src="media/hero_poster.jpg" alt="" width="1280" height="720" fetchpriority="high">
-  <video id="heroFilm" data-src="media/hero.mp4" data-src-small="media/hero_m.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video>
-  <div class="wrap">
-    <p class="kicker">One of East Africa’s largest tilapia farms</p>
-    <h1>From Lake Victoria <span>to the world’s table.</span></h1>
-    <p class="lead">Rendalli farms premium tilapia in the natural, open waters of Lake Victoria, with the scale, systems and care that serious buyers can rely on.</p>
-    <div class="cta">
-      <a class="btn btn-green" href="#film">Watch the film</a>
-    </div>
+<section class="hero" aria-label="The Rendalli film">
+  <div class="screen" id="screen">
+    <img class="still" src="media/corp_poster.jpg" alt="" width="1280" height="720" fetchpriority="high">
+    <video id="heroFilm" data-src="media/corp.mp4" data-src-small="media/corp_m.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-label="The Rendalli company film, 81 seconds"></video>
   </div>
-  <div class="meta">
-    <span>Filmed at our farm, Kiyindi, Buikwe District</span>
-    <button type="button" id="heroToggle" aria-pressed="false" hidden>Pause film</button>
+  <div class="stage-bar">
+    <span>Rendalli · The film · 81 seconds</span>
+    <span class="ctl">
+      <button type="button" id="heroSound" aria-pressed="false">Watch with sound</button>
+      <button type="button" id="heroToggle" aria-pressed="false" hidden>Pause film</button>
+    </span>
+  </div>
+</section>
+
+<!-- ================= THE HEADLINE ================= -->
+<section class="intro" aria-labelledby="intro-h">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">One of East Africa’s largest tilapia farms</p>
+      <h1 id="intro-h">From Lake Victoria <span>to the world’s table.</span></h1>
+    </div>
+    <p class="lead">Rendalli farms premium tilapia in the natural, open waters of Lake Victoria, with the scale, systems and care that serious buyers can rely on.</p>
   </div>
 </section>
 
@@ -510,7 +649,7 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
       <div class="stat"><b>2019</b><span>Farming on Lake Victoria since</span></div>
       <div class="stat"><b>600+</b><span>People employed</span></div>
       <div class="stat"><b>US$17M+</b><span>Invested in Uganda</span></div>
-      <div class="stat"><b>3</b><span>Countries served: Uganda, Kenya and DR Congo</span></div>
+      <div class="stat"><b>4</b><span>Markets: Uganda, Kenya, DR Congo and Rwanda</span></div>
     </div>
     <div class="tiles">
       <figure class="tile"><div class="media"><img src="media/t1_cages_poster.jpg" alt="Lines of cages on the lake" width="480" height="480"><video class="auto" data-src="media/t1_cages.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption><b>The cages</b><span>Open water on Lake Victoria</span></figcaption></figure>
@@ -561,7 +700,7 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
         <p class="eyebrow visit">Visit us</p>
         <div class="shop-photos">
           <figure class="photo"><img decoding="async" src="media/shop_front.jpg" srcset="media/shop_front_800.jpg 800w, media/shop_front.jpg 1600w" sizes="(max-width:620px) 46vw, (max-width:940px) 46vw, 28vw" alt="The Bulenga Fish Shop front with its green Rendalli sign and open doors" width="1600" height="900"><figcaption class="cap"><span>Bulenga Fish Shop</span></figcaption></figure>
-          <figure class="photo inside"><img decoding="async" src="media/shop_inside.jpg" srcset="media/shop_inside_800.jpg 800w, media/shop_inside.jpg 1200w" sizes="(max-width:620px) 46vw, (max-width:940px) 46vw, 28vw" alt="Inside the Bulenga Fish Shop: the green counter with fresh tilapia on ice, the wall painting on the left, the steel gutting counter behind and the cold room door at the end" width="1200" height="674"></figure>
+          <figure class="photo inside"><img decoding="async" src="media/shop_inside_staff.jpg" srcset="media/shop_inside_staff_800.jpg 800w, media/shop_inside_staff.jpg 1600w" sizes="(max-width:620px) 46vw, (max-width:940px) 46vw, 28vw" alt="Inside the Bulenga Fish Shop: the green counter with fresh tilapia on ice, the wall painting on the left, a member of staff cleaning fish at the steel counter and another opening the cold room" width="1600" height="900"></figure>
         </div>
         <div class="shops">
           <div class="shop"><h3>Bulenga Shop</h3><p>Plot 483 (Block 364), Bulenga, Kampala</p><span class="pill open">Open 7 days a week</span></div>
@@ -674,7 +813,6 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
     </div>
   </div>
   <div class="trio">
-    <figure class="photo desk"><img decoding="async" data-src="media/f_boat.jpg" data-srcset="media/f_boat_800.jpg 800w, media/f_boat.jpg 1536w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Crew on the harvest boat Rendalli 1 among rows of fish tubs" width="1536" height="864"><figcaption class="cap"><span>Harvest boat Rendalli 1</span></figcaption></figure>
     <figure class="photo desk"><img decoding="async" data-src="media/harvest_crew2.jpg" data-srcset="media/harvest_crew2_800.jpg 800w, media/harvest_crew2.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Two crew members in blue shirts working on the harvest platform" width="1400" height="933"><figcaption class="cap"><span>The crew on the platform</span></figcaption></figure>
     <figure class="photo desk"><img decoding="async" data-src="media/harvest_top.jpg" data-srcset="media/harvest_top_800.jpg 800w, media/harvest_top.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="The harvest platform from above, with tubs of fish and the crew in blue" width="1400" height="1050"><figcaption class="cap"><span>The harvest platform from above</span></figcaption></figure>
   </div>
@@ -733,8 +871,7 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
       </div>
     </div>
     <div class="duo m-off">
-      <figure class="photo desk"><img decoding="async" data-src="media/fish_grading.jpg" data-srcset="media/fish_grading_800.jpg 800w, media/fish_grading.jpg 1400w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Gloved hands holding a tilapia over crates of graded fish" width="1400" height="933"><figcaption class="cap"><span>Graded by hand</span></figcaption></figure>
-      <figure class="photo desk"><img decoding="async" data-src="media/f_crates.jpg" data-srcset="media/f_crates_800.jpg 800w, media/f_crates.jpg 1536w" sizes="(max-width:620px) 60vw, (max-width:940px) 92vw, 50vw" alt="Crates of tilapia packed with ice" width="1536" height="864"><figcaption class="cap"><span>Packed on ice</span></figcaption></figure>
+      <figure class="photo desk"><img decoding="async" data-src="media/product_ice.jpg" data-srcset="media/product_ice_800.jpg 800w, media/product_ice.jpg 1200w" sizes="(max-width:940px) 92vw, 44vw" alt="Three fresh whole tilapia on crushed ice in a steel tray, with lemon and herbs" width="1200" height="1500"></figure>
     </div>
   </div>
 </section>
@@ -753,7 +890,7 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
       <div class="country"><h3>Uganda</h3><p>Our home market: own shops in Kampala and Busia, nationwide traders, hotels and institutions.</p></div>
       <div class="country"><h3>Kenya</h3><p>Wholesale supply to the lake region and Nairobi markets.</p></div>
       <div class="country"><h3>DR Congo</h3><p>Cross-border trade through the western border.</p></div>
-      <div class="country"><h3>New markets</h3><p>Expanding across East Africa and preparing for export.</p></div>
+      <div class="country"><h3>Rwanda</h3><p>Cross-border supply to buyers in Rwanda.</p></div>
     </div>
     <ul class="partners m-off">
       <li class="label">Who we work with</li>
@@ -775,10 +912,8 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
     <div class="two ug-top">
       <div>
         <p class="kicker">Our promise to your family</p>
-        <h2 id="uganda-h">We care. We know. <em>Proudly Ugandan.</em></h2>
-        <img class="pu" src="media/proudly_ugandan.png" alt="Proudly Ugandan" width="541" height="285">
+        <h2 id="uganda-h">We care. We know. <em>We’re with you.</em></h2>
         <p class="lead">We raise every fish with care in the clean, natural water of Lake Victoria.<span class="m-off"> Strict hygiene and food safety guide every step, from our cages to your table, so we can bring the freshest fish to your family.</span></p>
-        <p class="luganda" lang="lg">Engege ze nnva za nnyiniimu</p>
       </div>
       <div class="values m-off">
         <div class="value"><img decoding="async" data-src="media/v_crew.jpg" alt="A crew member pouring fish at harvest" width="354" height="354"><div><h3>We care</h3><p>Raised naturally by our own team and handled with strict hygiene, from harvest to ice.</p></div></div>
@@ -825,25 +960,6 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
   </div>
 </section>
 
-<!-- ================= FILM ================= -->
-<section id="film" class="film" aria-labelledby="film-h">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <p class="kicker">The film</p>
-        <h2 id="film-h">The whole story <em>in 72 seconds.</em></h2>
-      </div>
-      <p class="text m-off">From the cage lines to the family table: our company film, with sound.</p>
-    </div>
-    <div class="player" id="player">
-      <img src="media/film_poster.jpg" alt="A frame of the Rendalli company film: the cage lines on open water" width="1280" height="720">
-      <button type="button" class="play" id="filmPlay"><span class="tri" aria-hidden="true"></span><span>Play the film<small>72 seconds, with sound</small></span></button>
-      <p class="note" id="filmNote" role="status" hidden></p>
-      <video id="filmVideo" data-src="media/film_rendalli_introduction.mp4" data-src-small="media/film_m.mp4" controls playsinline webkit-playsinline preload="none" aria-label="Rendalli company film, 72 seconds"></video>
-    </div>
-  </div>
-</section>
-
 <!-- ================= CONTACT ================= -->
 <section id="contact" class="contact" aria-labelledby="contact-h">
   <div class="wrap two" style="align-items:end">
@@ -882,7 +998,7 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = window.matchMedia && window.matchMedia('(max-width: 620px)').matches;
   function pick(el){ return (small && el.getAttribute('data-src-small')) || el.getAttribute('data-src'); }
-  function tryPlay(v){ v.muted = true; var p; try { p = v.play(); } catch (e) {} if (p && p.catch) p.catch(function(){}); }
+  function tryPlay(v){ if (v.getAttribute('data-sound') !== '1') v.muted = true; var p; try { p = v.play(); } catch (e) {} if (p && p.catch) p.catch(function(){}); }
   function asMp4(b){ return URL.createObjectURL(new Blob([b], {type: 'video/mp4'})); }
 
   // Every film sits on a still picture and is shown only once it is really playing.
@@ -936,6 +1052,22 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
   hero.addEventListener('playing', function(){ btn.hidden = false; label(); });
   hero.addEventListener('pause', label);
   btn.addEventListener('click', function(){ if (hero.paused) tryPlay(hero); else hero.pause(); });
+  // sound: the same film from its start, with voice and music; a second press goes back to the silent loop
+  var snd = document.getElementById('heroSound');
+  function sound(on){
+    hero.setAttribute('data-sound', on ? '1' : '0');
+    hero.muted = !on; hero.loop = !on;
+    snd.textContent = on ? 'Sound off' : 'Watch with sound';
+    snd.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  snd.addEventListener('click', function(){
+    var on = hero.getAttribute('data-sound') !== '1';
+    sound(on);
+    if (!hero.getAttribute('src')) hero.src = pick(hero);
+    if (on) { try { hero.currentTime = 0; } catch (e) {} }
+    tryPlay(hero);
+  });
+  hero.addEventListener('ended', function(){ sound(false); tryPlay(hero); });
   if (!calm) (function(){
     var src = pick(hero), settled = false, timer;
     function whole(){
@@ -985,53 +1117,6 @@ footer small{display:block;margin-top:10px;font-size:13.5px;font-weight:500}
     if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm);
     setTimeout(arm, 5000);      // do not wait for ever on one slow photo
   })();
-
-  // ---- the company film: starts on a press; streams if it can, otherwise loads whole with a count
-  var player = document.getElementById('player'), film = document.getElementById('filmVideo'),
-      playBtn = document.getElementById('filmPlay'), note = document.getElementById('filmNote');
-  function showPlayer(){ player.classList.remove('loading'); player.classList.add('playing'); }
-  film.addEventListener('playing', showPlayer);
-  film.addEventListener('loadeddata', showPlayer);     // if the browser wants one more tap, its own play button is there
-  function filmWhole(src){
-    note.textContent = 'Loading the film…';
-    fetch(src).then(function(r){
-      if (!r.ok) throw new Error(r.status);
-      var total = +r.headers.get('Content-Length') || 0;
-      if (!total || !r.body || !r.body.getReader) return r.blob();
-      var reader = r.body.getReader(), parts = [], got = 0;
-      return (function read(){
-        return reader.read().then(function(x){
-          if (x.done) return new Blob(parts);
-          parts.push(x.value); got += x.value.length;
-          note.textContent = 'Loading the film… ' + Math.min(99, Math.round(got / total * 100)) + '%';
-          return read();
-        });
-      })();
-    }).then(function(b){
-      film.src = asMp4(b);
-      var p; try { p = film.play(); } catch (e) {}
-      if (p && p.catch) p.catch(function(){});
-    }).catch(function(){
-      note.textContent = 'The film did not load. Please press play again.';
-      player.classList.remove('loading');
-    });
-  }
-  playBtn.addEventListener('click', function(){
-    var src = pick(film), settled = false, timer;
-    player.classList.add('loading'); note.hidden = false; note.textContent = 'Loading the film…';
-    function whole(){
-      if (settled) return; settled = true; clearTimeout(timer);
-      try { film.pause(); } catch (e) {}
-      film.removeAttribute('src'); try { film.load(); } catch (e) {}
-      filmWhole(src);
-    }
-    film.addEventListener('loadeddata', function(){ if (!settled) { settled = true; clearTimeout(timer); } }, {once: true});
-    film.addEventListener('error', whole, {once: true});
-    timer = setTimeout(whole, 8000);
-    film.src = src;
-    var p; try { p = film.play(); } catch (e) {}
-    if (p && p.catch) p.catch(function(){});
-  });
 
   // the logo tab hangs over the film at the top of the page and folds into the bar once you scroll
   var top = document.querySelector('.top');
