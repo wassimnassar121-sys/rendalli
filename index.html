@@ -202,7 +202,7 @@ figure{margin:0;position:relative}
 .partners li.label{border:0;padding-left:0;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;color:var(--forest)}
 .wide{margin-top:clamp(36px,4.5vw,60px)}
 
-/* ---------- proudly ugandan (words and pictures of the Uganda flyer) ---------- */
+/* ---------- family promise (words and pictures of the Uganda flyer) ---------- */
 .pu{width:190px;height:auto;margin:24px 0 2px}
 .luganda{margin-top:20px;font-size:13.5px;font-weight:700;font-style:italic;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)}
 .values{display:grid;gap:24px}
@@ -407,6 +407,86 @@ section{padding:clamp(76px,9vw,136px) 0}
 footer{background:var(--stage)}
 footer .tag{font-weight:600}
 
+
+/* ================= CLASSY LAYER (proposal 3, 27 Dec 2026) =================
+   One deep colour (Deep Forest) for every headline, with the second half of each headline in a light weight
+   instead of a second colour. Light body type. A fine lemon rule as the one metal-like accent. Round icon
+   medallions. Text panels beside edge-to-edge photographs. A light footer. */
+:root{--stone:#EEF1EB;--ring:#D6DFD2}
+body{font-weight:300;font-size:17.5px;line-height:1.75;color:#2A382B}
+.lead{font-weight:300;color:#2A382B}
+.text{font-weight:300;color:#3D4B3E}
+h2{color:var(--forest);font-weight:700;font-size:clamp(30px,3.4vw,48px);line-height:1.12;letter-spacing:-.02em}
+h2 em{color:inherit;font-weight:300}
+h3{color:var(--night)}
+.kicker{color:var(--night);font-weight:500;letter-spacing:.28em}
+.kicker::before{background:var(--lemon);height:2px;width:30px}
+.tint{background:var(--stone)}
+/* header: a fine rule under the bar, carried round the logo tab */
+.top{box-shadow:none;border-bottom:2px solid var(--lemon)}
+.logo-tab{border:2px solid var(--lemon);border-top:0;border-radius:0 0 10px 10px}
+.top.scrolled .logo-tab{border:0}
+.nav a{font-weight:400;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.nav a:hover{border-bottom-color:var(--lemon)}
+/* the statement under the film */
+.intro{background:var(--stone);padding:clamp(56px,7vw,108px) 0}
+.intro h1{color:var(--forest);font-weight:700;font-size:clamp(36px,5vw,72px);line-height:1.06}
+.intro h1 span{color:inherit;font-weight:300}
+.intro .lead{max-width:60ch}
+/* numbers */
+.glance{padding-top:clamp(56px,7vw,100px)}
+.big{color:var(--forest)}
+.stats{border-top:1px solid var(--forest)}
+.stat b{color:var(--forest)}
+/* buttons and dark panels use the one deep colour */
+.btn{border-radius:4px;font-weight:500;letter-spacing:.18em}
+.btn-green{background:var(--forest)}
+.order{background:var(--forest)}
+.order .btn{color:var(--forest)}
+.pledge{background:var(--forest)}
+.stage-bar #heroSound{background:var(--lemon);border-color:var(--lemon)}
+/* pictures run square to the edge, captions on a light label */
+.photo,.step .clip,.tile .media,.shop,.panel,.order,.trade,.pledge{border-radius:0}
+.cap span{background:rgba(255,255,255,.92);color:var(--night);border-radius:0}
+.mosaic,.stack,.duo,.trio,.shop-photos,.tiles{gap:6px}
+/* people, contact: the deep colour as a band */
+.people{background:var(--forest)}
+.people h2,.contact h2{color:var(--white)}
+.people .kicker,.contact .kicker{color:var(--white)}
+.contact{background:var(--forest)}
+.contact h2 em{color:var(--white)}
+.contact .lead{color:var(--white)}
+.contact .btn-night{color:var(--forest)}
+.reach dt{color:var(--white);opacity:.82}
+.reach dd small{color:var(--white);opacity:.86}
+/* a light footer under the rule */
+footer{background:var(--white);color:var(--ink-2);border-top:2px solid var(--lemon)}
+footer .tag{color:var(--forest);font-weight:700}
+footer .tag span{color:var(--forest);font-weight:300}
+.panel{background:var(--stone)}
+.panel.fresh{border-top:2px solid var(--lemon)}
+@media (min-width:621px){
+  /* what makes us different: round medallions, centred */
+  #quality .wrap{text-align:center}
+  #quality .kicker{justify-content:center}
+  #quality h2{max-width:22ch;margin:0 auto}
+  .six{gap:56px 44px;margin-top:64px}
+  .card{border-top:0;padding:0;text-align:center}
+  .card svg{width:84px;height:84px;padding:25px;box-sizing:border-box;border-radius:50%;background:var(--stone);border:1px solid var(--ring);stroke:var(--forest);stroke-width:1.2;display:block;margin:0 auto 22px}
+  .card h3{color:var(--forest);font-size:18px}
+  .card p{max-width:32ch;margin:8px auto 0}
+}
+@media (min-width:941px){
+  /* text panel beside an edge-to-edge photograph */
+  #about,#plant{padding:0}
+  #about .wrap.two,#plant .wrap.two{max-width:none;padding:0;gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+  #about .wrap.two > div:first-child,#plant .wrap.two > div:first-child{align-self:center;padding:clamp(64px,7vw,120px) clamp(36px,6vw,104px)}
+  #about .photo{height:100%;min-height:560px;aspect-ratio:auto !important}
+  #plant .stack{order:-1;gap:6px;grid-template-rows:1fr 1fr;height:100%}
+  #plant .stack .photo{aspect-ratio:auto;min-height:320px}
+  #plant{background:var(--stone)}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .nav{gap:18px;margin-left:150px}
@@ -564,6 +644,15 @@ footer .tag{font-weight:600}
   .glance{padding-top:22px}
   .stat b{font-size:34px}
 }
+@media (max-width:620px){
+  /* the classy layer on a phone */
+  body{font-size:16.5px}
+  .photo,.tile .media,.shop,.step .clip,.shop-photos .photo,.mosaic .row .photo,.panel,.order,.trade{border-radius:0}
+  .intro{padding:34px 0 30px}
+  .intro h1{font-size:33px}
+  .glance{padding-top:30px}
+  .logo-tab{border-width:1.5px}
+}
 @media (prefers-reduced-motion:reduce){
   .tile .swap{animation:none;opacity:0}
   html{scroll-behavior:auto}
@@ -599,7 +688,7 @@ footer .tag{font-weight:600}
           <a href="#quality">Quality</a>
           <a href="#product">Our product</a>
           <a href="#markets">Markets</a>
-          <a href="#uganda">Proudly Ugandan</a>
+          <a href="#uganda">Our promise</a>
           <a href="#contact">Contact</a>
         </nav>
       </details>
@@ -660,6 +749,22 @@ footer .tag{font-weight:600}
   </div>
 </section>
 
+<!-- ================= QUALITY ================= -->
+<section id="quality" aria-labelledby="quality-h">
+  <div class="wrap">
+    <p class="kicker">Quality · Safety · Responsibility</p>
+    <h2 id="quality-h">Clean water. Clean handling. <em>Clear records.</em></h2>
+    <div class="six">
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.6 4.3 6 7.4 6 10.6a6 6 0 0 1-12 0C6 10.4 8.4 7.3 12 3z"/></svg><h3>Natural environment</h3><p>Fish raised in open lake water, natural light and space, never in crowded tanks.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.4c0 4.4-3 8-7 9.6-4-1.6-7-5.2-7-9.6V6l7-3z"/><path d="M9 12l2.2 2.2L15.4 10"/></svg><h3>Hygiene and food safety</h3><p>Strict hygiene at every step, from harvest crates to the cold chain.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><h3>Traceability</h3><p>Every harvest and every dispatch is recorded, from the cage to the customer.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><h3>Fish health</h3><p>Daily monitoring by our farm and technical teams to keep stocks healthy.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.6L7.5 21l4.5-2.4 4.5 2.4-1.3-7.4"/></svg><h3><span class="m-off">International standards</span><span class="m-on">Working towards BAP and ASC</span></h3><p>Working towards Best Aquaculture Practices (BAP) and Aquaculture Stewardship Council (ASC) certification for export markets.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c.4-3.6 2.8-5.6 6-5.6s5.6 2 6 5.6"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 14.6c2.5.2 4.1 2 4.5 4.9"/></svg><h3>Our community</h3><p>Jobs, training and local suppliers around the farm, with respect for the lake we depend on.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= WHO WE ARE ================= -->
 <section id="about" class="tint" aria-labelledby="about-h">
   <div class="wrap two">
@@ -681,7 +786,7 @@ footer .tag{font-weight:600}
   <div class="wrap">
     <div class="head">
       <div>
-        <p class="kicker">Proudly Ugandan · From Lake Victoria</p>
+        <p class="kicker">From Lake Victoria</p>
         <h2 id="shops-h">Get your <em>Rendalli fish.</em></h2>
       </div>
       <p class="text m-off">Order by phone or WhatsApp, or visit a Rendalli shop.</p>
@@ -841,22 +946,6 @@ footer .tag{font-weight:600}
   </div>
 </section>
 
-<!-- ================= QUALITY ================= -->
-<section id="quality" class="tint" aria-labelledby="quality-h">
-  <div class="wrap">
-    <p class="kicker">Quality · Safety · Responsibility</p>
-    <h2 id="quality-h">Clean water. Clean handling. <em>Clear records.</em></h2>
-    <div class="six">
-      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.6 4.3 6 7.4 6 10.6a6 6 0 0 1-12 0C6 10.4 8.4 7.3 12 3z"/></svg><h3>Natural environment</h3><p>Fish raised in open lake water, natural light and space, never in crowded tanks.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.4c0 4.4-3 8-7 9.6-4-1.6-7-5.2-7-9.6V6l7-3z"/><path d="M9 12l2.2 2.2L15.4 10"/></svg><h3>Hygiene and food safety</h3><p>Strict hygiene at every step, from harvest crates to the cold chain.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><h3>Traceability</h3><p>Every harvest and every dispatch is recorded, from the cage to the customer.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><h3>Fish health</h3><p>Daily monitoring by our farm and technical teams to keep stocks healthy.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.6L7.5 21l4.5-2.4 4.5 2.4-1.3-7.4"/></svg><h3><span class="m-off">International standards</span><span class="m-on">Working towards BAP and ASC</span></h3><p>Working towards Best Aquaculture Practices (BAP) and Aquaculture Stewardship Council (ASC) certification for export markets.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c.4-3.6 2.8-5.6 6-5.6s5.6 2 6 5.6"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 14.6c2.5.2 4.1 2 4.5 4.9"/></svg><h3>Our community</h3><p>Jobs, training and local suppliers around the farm, with respect for the lake we depend on.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= PRODUCT ================= -->
 <section id="product" class="product" aria-labelledby="product-h">
   <div class="wrap two">
@@ -906,7 +995,7 @@ footer .tag{font-weight:600}
   </div>
 </section>
 
-<!-- ================= PROUDLY UGANDAN (from the Uganda flyer) ================= -->
+<!-- ================= FAMILY PROMISE (from the Uganda flyer) ================= -->
 <section id="uganda" aria-labelledby="uganda-h">
   <div class="wrap">
     <div class="two ug-top">
@@ -985,10 +1074,10 @@ footer .tag{font-weight:600}
 
 <footer>
   <div class="wrap">
-    <img src="media/lockup_green_on_dark.svg" alt="Rendalli" width="101" height="104">
+    <img src="media/lockup_twotone_on_white.svg" alt="Rendalli" width="101" height="104">
     <div>
       <p class="tag">Today’s Catch. <span>Tonight’s Table.</span></p>
-      <small>Proudly Ugandan. The fish your family can trust. © 2026 Rendalli.</small>
+      <small>The fish your family can trust. © 2026 Rendalli.</small>
     </div>
   </div>
 </footer>
