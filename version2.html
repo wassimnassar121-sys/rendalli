@@ -524,7 +524,6 @@ footer .tag span{color:var(--forest);font-weight:300}
   .hero .meta span{display:inline}
   .hero .cta .btn{flex:1 1 100%;justify-content:center}
   section{padding:44px 0}
-  .desk{display:none !important}            /* fewer photos on a phone */
   .shop-photos{gap:10px;margin-bottom:10px}
   .shop-photos .photo{aspect-ratio:4/3;border-radius:14px}
   .shop-photos .cap{display:none}
@@ -599,12 +598,10 @@ footer .tag span{color:var(--forest);font-weight:300}
   .cap{left:8px;right:8px;bottom:8px}
   .cap span{font-size:10px;padding:6px 9px;letter-spacing:.07em}
   .photo.wide{aspect-ratio:16/9 !important}
-  /* a phone gets the short version: headlines and facts, fewer words and pictures */
-  .m-off{display:none !important}
-  .m-on{display:inline}
+  /* (the short version of 19 Dec is gone in version 2: see the block "a phone shows everything" below) */
+  .qr.m-off{display:none !important}       /* a phone cannot scan its own screen */
   section{padding:36px 0}
   .head{margin-bottom:18px}
-  .tile figcaption span,.step p,.point p,.four p,.card p,.list p,.country p{display:none}
   .card{display:flex;align-items:center;gap:10px;padding:12px}
   .card svg{margin:0;flex:none}
   .card h3{font-size:14px;line-height:1.25}
@@ -620,7 +617,6 @@ footer .tag span{color:var(--forest);font-weight:300}
   .pu{width:150px;margin:14px 0 0}
   .reach div{padding:12px 0}
   .reach dd{font-size:16.5px}
-  .step .clip{display:none}                  /* the six steps are a numbered list on a phone */
   .steps{gap:12px 12px}
   .contact .btn{margin-top:18px}
 }
@@ -652,6 +648,57 @@ footer .tag span{color:var(--forest);font-weight:300}
   .intro h1{font-size:33px}
   .glance{padding-top:30px}
   .logo-tab{border-width:1.5px}
+}
+/* ---------- VERSION 2: a phone shows everything, laid out for a narrow screen ---------- */
+img[data-src]{visibility:hidden}             /* a photo that is not fetched yet shows nothing, not its description */
+@media (max-width:620px){
+  /* the film bar: its label on a line of its own above the two buttons */
+  .stage-bar{flex-wrap:wrap;row-gap:9px}
+  .stage-bar > span:first-child{display:block;width:100%}
+  /* headline blocks: the short text sits under the headline */
+  .head .text,.two .text{font-size:15.5px;line-height:1.6}
+  .two .text{margin-top:10px}
+  .tile figcaption span{font-size:12px;line-height:1.35}
+  /* quality: one point a row, the icon beside the words */
+  .six{grid-template-columns:minmax(0,1fr) !important;gap:0;margin-top:20px}
+  .card{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;align-items:start;padding:14px 0}
+  .card svg{grid-row:1 / span 2;width:30px;height:30px;margin:1px 0 0}
+  .card h3{font-size:16px;line-height:1.3}
+  .card p{font-size:14.5px;line-height:1.5;margin-top:3px}
+  /* shops */
+  .shop-photos .cap{display:flex}
+  .trade p{font-size:15px;line-height:1.5}
+  /* the six steps: film or photo, number and name, one line of words; two in a row */
+  .steps{gap:22px 12px}
+  .step{gap:8px}
+  .step .clip{aspect-ratio:4/3}
+  .step .line{gap:8px}
+  .step .line::before{width:28px;height:28px;font-size:11px}
+  .step h3{font-size:15px;line-height:1.25}
+  .step p{font-size:13.5px;line-height:1.45}
+  /* the plant: four points two by two, both photos */
+  .four{gap:18px 14px;margin-top:20px}
+  .four h3{font-size:15px;line-height:1.25}
+  .four p{font-size:13.5px;line-height:1.45;margin-top:4px}
+  .stack{gap:6px}
+  /* the product: the three lines with their words, then the photo */
+  .list p{font-size:14.5px;line-height:1.5}
+  .duo .photo:first-child{aspect-ratio:1/1}
+  /* markets */
+  .country h3{font-size:19px}
+  .country p{font-size:13.5px;line-height:1.45;margin-top:5px}
+  .partners{margin-top:18px;gap:6px}
+  .partners li{font-size:12.5px;padding:6px 10px}
+  .partners li.label{width:100%;padding:0 0 2px}
+  /* the family promise */
+  .values{gap:16px;margin-top:6px}
+  .value{grid-template-columns:64px minmax(0,1fr);gap:14px}
+  .value img{width:64px;height:64px}
+  .value h3{font-size:16px}
+  .value p{font-size:14px;line-height:1.5;margin-top:3px}
+  .fine{font-size:13px;line-height:1.45}
+  /* contact */
+  .contact .lead{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){
   .tile .swap{animation:none;opacity:0}
@@ -818,17 +865,17 @@ footer .tag span{color:var(--forest);font-weight:300}
     </div>
     <ol class="steps">
       <li class="step">
-        <div class="clip"><img decoding="async" data-src="media/s1_hatchery_poster.jpg" alt="Aerial view of the hatchery and nursery ponds" width="800" height="450"><video class="auto" data-src="media/s1_hatchery.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="clip"><img decoding="async" data-src="media/s1_hatchery_poster.jpg" alt="Aerial view of the hatchery and nursery ponds" width="800" height="450"><video class="auto" data-src="media/s1_hatchery.mp4" data-src-small="media/s1_hatchery_m.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
         <div class="line"><h3>Hatchery</h3></div>
         <p>Healthy fingerlings bred and raised on our own site.</p>
       </li>
       <li class="step">
-        <div class="clip"><img decoding="async" data-src="media/s2_cages_poster.jpg" alt="Cage rings from the air, then divers checking a cage" width="800" height="450"><video class="auto" data-src="media/s2_cages.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="clip"><img decoding="async" data-src="media/s2_cages_poster.jpg" alt="Cage rings from the air, then divers checking a cage" width="800" height="450"><video class="auto" data-src="media/s2_cages.mp4" data-src-small="media/s2_cages_m.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
         <div class="line"><h3>Grow-out</h3></div>
         <p>Raised in open-water cages, fed quality feed and checked daily.</p>
       </li>
       <li class="step">
-        <div class="clip"><img decoding="async" data-src="media/s3_harvest_poster.jpg" alt="The harvest boat lifts a net of tilapia with its crane" width="800" height="450"><video class="auto" data-src="media/s3_harvest.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="clip"><img decoding="async" data-src="media/s3_harvest_poster.jpg" alt="The harvest boat lifts a net of tilapia with its crane" width="800" height="450"><video class="auto" data-src="media/s3_harvest.mp4" data-src-small="media/s3_harvest_m.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
         <div class="line"><h3>Harvest</h3></div>
         <p>Lifted by our trained crews on set harvest days every week.</p>
       </li>
@@ -838,7 +885,7 @@ footer .tag span{color:var(--forest);font-weight:300}
         <p>Iced at the cage side the moment the fish leaves the water.</p>
       </li>
       <li class="step">
-        <div class="clip"><img decoding="async" data-src="media/s5_plant_poster.jpg" alt="The processing plant from the air" width="800" height="450"><video class="auto" data-src="media/s5_plant.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="clip"><img decoding="async" data-src="media/s5_plant_poster.jpg" alt="The processing plant from the air" width="800" height="450"><video class="auto" data-src="media/s5_plant.mp4" data-src-small="media/s5_plant_m.mp4" muted loop playsinline webkit-playsinline disableremoteplayback x-webkit-airplay="deny" preload="none" aria-hidden="true" tabindex="-1"></video></div>
         <div class="line"><h3>Processing</h3></div>
         <p>Graded, cleaned and packed in our own plant on the lake shore.</p>
       </li>
@@ -1031,7 +1078,7 @@ footer .tag span{color:var(--forest);font-weight:300}
       });
   }
 
-  // ---- photos marked for wider screens are not fetched on a phone; they load if the window becomes wide
+  // ---- photos without a first address: a wide screen fetches them at once, a phone as they come near
   function wide(){
     [].forEach.call(document.querySelectorAll('img[data-src]'), function(im){
       var ss = im.getAttribute('data-srcset');
@@ -1041,10 +1088,27 @@ footer .tag span{color:var(--forest);font-weight:300}
     });
   }
   if (!small) wide();
-  else if (window.matchMedia) {
-    var mq = window.matchMedia('(max-width: 620px)');
-    var onmq = function(e){ if (!e.matches) wide(); };
-    if (mq.addEventListener) mq.addEventListener('change', onmq); else if (mq.addListener) mq.addListener(onmq);
+  else {
+    // a phone shows every photo too, but fetches each one only as it comes near the screen
+    if ('IntersectionObserver' in window) {
+      var near = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if (!e.isIntersecting) return;
+          var im = e.target, ss = im.getAttribute('data-srcset');
+          near.unobserve(im);
+          if (!im.getAttribute('data-src')) return;
+          if (ss) im.setAttribute('srcset', ss);
+          im.setAttribute('src', im.getAttribute('data-src'));
+          im.removeAttribute('data-src');
+        });
+      }, {rootMargin: '900px 0px'});
+      [].forEach.call(document.querySelectorAll('img[data-src]'), function(im){ near.observe(im); });
+    } else wide();
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(max-width: 620px)');
+      var onmq = function(e){ if (!e.matches) wide(); };
+      if (mq.addEventListener) mq.addEventListener('change', onmq); else if (mq.addListener) mq.addListener(onmq);
+    }
   }
 
   // ---- photos: one that fails to arrive is asked for again, up to three times
